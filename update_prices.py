@@ -26,12 +26,15 @@ ADDING NEW SNARK:
 
 import argparse
 import json
+import os
 import random
 import re
 import sys
 import time
 import requests
 from datetime import datetime, timedelta
+
+HISTORY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "history.json")
 
 # ── Series definitions ────────────────────────────────────────────────────────
 
@@ -454,6 +457,8 @@ def fetch_item(series_config, api_key):
             "yearAgo": year_ago or FALLBACKS[series_config["id"]]["yearAgo"],
             "history": history,
             "snark": snark,
+            # Dated readings for the item pages (oldest first); not written to index.html
+            "_series": [[o["date"], round(float(o["value"]) * multiplier, 2)] for o in reversed(obs[:25])],
         }
 
     except Exception as e:
@@ -516,6 +521,23 @@ def update_html(html_path, items, week_str):
         f.write(html)
 
 
+def save_history(items, path=HISTORY_PATH):
+    """Write dated readings to data/history.json for build_pages.py.
+    Items that fell back to defaults keep their previous history."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            history = json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        history = {}
+    for item in items:
+        if item.get("_series"):
+            history[item["id"]] = item["_series"]
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(history, f, indent=1)
+    print(f"    Saved dated history to {path}")
+
+
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 def main():
@@ -545,6 +567,7 @@ def main():
         print(json.dumps(items, indent=2, ensure_ascii=False))
     else:
         update_html(args.html, items, week_str)
+        save_history(items)
         print(f"\n✅  {args.html} updated for week of {week_str}")
         print("    Deploy index.html to publish the update.\n")
 

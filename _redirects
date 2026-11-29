@@ -1,0 +1,14 @@
+# Old share pages now live at /prices/<item>
+/share/eggs     /prices/eggs     301
+/share/milk     /prices/milk     301
+/share/butter   /prices/butter   301
+/share/bread    /prices/bread    301
+/share/beef     /prices/beef     301
+/share/chicken  /prices/chicken  301
+/share/bacon    /prices/bacon    301
+/share/coffee   /prices/coffee   301
+/share/oj       /prices/oj       301
+/share/gas      /prices/gas      301
+/share/diesel   /prices/diesel   301
+/share/oliveoil /prices/         301
+/share/:name.html /prices/:name  301

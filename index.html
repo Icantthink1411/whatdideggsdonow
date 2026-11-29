@@ -19,7 +19,7 @@
   <meta name="twitter:title" content="What Did Eggs Do Now?" />
   <meta name="twitter:description" content="Your weekly guide to grocery price chaos." />
   <meta name="twitter:image" content="https://i.imgur.com/eyPAJuS.jpeg" />
-  <link rel="canonical" href="https://whatdideggsdonow.com" />
+  <link rel="canonical" href="https://whatdideggsdonow.com/" />
   <!-- Schema.org structured data -->
   <script type="application/ld+json">
   {
@@ -591,7 +591,7 @@
   <div class="site-intro">
     <p class="intro-text">Every week, grocery prices do something. Usually something bad. Sometimes something insulting. Occasionally something that makes a reasonable person consider raising backyard chickens.</p>
     <p class="intro-text">This site tracks the national average retail price of eggs, milk, butter, bread, ground beef, chicken, bacon, coffee, orange juice, gas, and diesel — sourced from FRED, BLS, and EIA data. Food prices update monthly. Gas and diesel update weekly. No guessing. No vibes. Just the numbers, a trend arrow, and our completely justified reaction to both.</p>
-    <a href="about.html" class="intro-readmore">Read more about how this works →</a>
+    <a href="/about" class="intro-readmore">Read more about how this works →</a>
   </div>
 
   <!-- BASKET CARD -->
@@ -657,6 +657,13 @@
     <p>We report national average retail prices. Your local store may be charging more, less, or a frankly insulting amount. We do not make the prices. We just witness them and make snarky remarks.</p>
   </div>
 
+  <!-- PRICE PAGES -->
+  <div class="explainer">
+    <h2>Price history for every item</h2>
+    <p>Each item has its own page with a price history chart, what drives the price, and ways to spend less:</p>
+    <p><a href="/prices/eggs">Eggs</a> · <a href="/prices/milk">Milk</a> · <a href="/prices/butter">Butter</a> · <a href="/prices/bread">Bread</a> · <a href="/prices/beef">Ground Beef</a> · <a href="/prices/chicken">Chicken Breast</a> · <a href="/prices/bacon">Bacon</a> · <a href="/prices/coffee">Coffee</a> · <a href="/prices/oj">Orange Juice</a> · <a href="/prices/gas">Gas</a> · <a href="/prices/diesel">Diesel</a>. Or see <a href="/prices/">all prices</a> on one page.</p>
+  </div>
+
   <!-- FAQ / ABOUT -->
   <div class="faq-section" id="about">
     <h2 class="faq-title">Frequently Asked Questions</h2>
@@ -697,30 +704,15 @@
   <div class="footer-logo">🥚 What Did Eggs Do Now?</div>
   <p>A weekly public service for people who gasp at their grocery receipts.</p>
   <nav class="footer-nav">
-    <a href="about.html">About</a>
-    <a href="mailto:hello@whatdideggsdonow.com">Contact</a>
-    <a href="#" onclick="document.getElementById('privacyModal').style.display='flex';return false;">Privacy Policy</a>
+    <a href="/prices/">All Prices</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+    <a href="/privacy">Privacy Policy</a>
   </nav>
   <p class="footer-data">Data: <a href="https://fred.stlouisfed.org" target="_blank" rel="noopener">FRED</a> · <a href="https://www.bls.gov/cpi/" target="_blank" rel="noopener">BLS CPI</a> · <a href="https://www.eia.gov" target="_blank" rel="noopener">EIA</a></p>
   <p class="footer-copy">© 2026 What Did Eggs Do Now. All prices are national averages and approximate. Not financial advice. We're just sad about groceries.</p>
 </footer>
 
-<!-- ===== PRIVACY POLICY MODAL ===== -->
-<div id="privacyModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:1000;align-items:center;justify-content:center;padding:24px;">
-  <div style="background:#fff;border-radius:16px;max-width:640px;width:100%;max-height:80vh;overflow-y:auto;padding:36px;position:relative;">
-    <button onclick="document.getElementById('privacyModal').style.display='none'" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:20px;cursor:pointer;color:#999;">✕</button>
-    <h2 style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:20px;">Privacy Policy</h2>
-    <p style="font-size:13px;color:#999;margin-bottom:20px;">Last updated: May 2026</p>
-    <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;">What we collect</h3>
-    <p style="font-size:14px;color:#555;line-height:1.65;margin-bottom:16px;">This site does not collect any personal information. We do not run a newsletter or collect email addresses.</p>
-    <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;">Cookies and advertising</h3>
-    <p style="font-size:14px;color:#555;line-height:1.65;margin-bottom:16px;">This site uses Google AdSense to display advertisements. Google AdSense may use cookies to serve ads based on your prior visits to this website or other websites. You can opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener" style="color:#1a1a1a;font-weight:600;">Google Ad Settings</a>.</p>
-    <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;">Third-party links</h3>
-    <p style="font-size:14px;color:#555;line-height:1.65;margin-bottom:16px;">This site links to external sources including FRED, BLS.gov, EIA.gov, and our merchandise store. We are not responsible for the privacy practices of those sites.</p>
-    <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;">Contact</h3>
-    <p style="font-size:14px;color:#555;line-height:1.65;">For any privacy-related questions, email us at <a href="mailto:hello@whatdideggsdonow.com" style="color:#1a1a1a;font-weight:600;">hello@whatdideggsdonow.com</a>.</p>
-  </div>
-</div>
 
 <script>
 // ================================================================
@@ -971,7 +963,7 @@ function renderAll(items, week) {
     const isBudget  = item.id === budgetId;
     const isHigh    = item.current >= Math.max(...item.history);
     const shareText = encodeURIComponent(`${item.emoji} ${item.name} is $${item.current.toFixed(2)} this week (${fmtPct(change)} from last week). Via What Did Eggs Do Now?`);
-    const itemUrl = encodeURIComponent(`${SITE_URL}/share/${item.id}`);
+    const itemUrl = encodeURIComponent(`${SITE_URL}/prices/${item.id}`);
     const xUrl = `https://twitter.com/intent/tweet?text=${shareText}&url=${itemUrl}`;
     const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${itemUrl}`;
 
@@ -1014,6 +1006,7 @@ function renderAll(items, week) {
       <div class="card-share">
         <a href="${xUrl}" target="_blank" rel="noopener" class="card-share-btn">𝕏 Share this</a>
         <a href="${fbUrl}" target="_blank" rel="noopener" class="card-share-btn">f Share</a>
+        <a href="/prices/${item.id}" class="card-share-btn">📈 Price history</a>
       </div>
       <button class="compare-toggle" onclick="toggleCompare(this)">📍 What did you pay?</button>
       <div class="compare-section">

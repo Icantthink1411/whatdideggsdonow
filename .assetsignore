@@ -1,0 +1,13 @@
+# Files in the repo that should not be published on the website
+.git
+.github
+.gitignore
+.assetsignore
+*.py
+__pycache__
+data
+wrangler.toml
+email-template.html
+README*
+.claude
+.wrangler
