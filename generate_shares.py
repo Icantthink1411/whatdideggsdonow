@@ -164,6 +164,8 @@ def make_html(item):
   <meta name="twitter:description" content="{e(desc)}" />
   <meta name="twitter:image" content="{img_url}" />
   <link rel="icon" href="{favicon}" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1909404035899560"
+     crossorigin="anonymous"></script>
   <style>
     *{{box-sizing:border-box;margin:0;padding:0}}
     body{{background:#FFFEF5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}}
