@@ -329,10 +329,24 @@ def chart_svg(series, is_weekly, label):
 
 def history_table(series, is_weekly, rows=13):
     recent = series[-(rows + 1):]
+    max_gap = 10 if is_weekly else 45   # days between consecutive readings
     out = []
     for i in range(len(recent) - 1, 0, -1):
         d, v = recent[i]
-        prev = recent[i - 1][1]
+        pd_, prev = recent[i - 1]
+        gap = (datetime.strptime(d, "%Y-%m-%d") - datetime.strptime(pd_, "%Y-%m-%d")).days
+        if gap > max_gap:
+            # A period was skipped (e.g. no BLS data for October 2025): don't show a
+            # multi-period change as if it were one period, and show the missing row.
+            out.append(f'<tr><td>{e(fmt_date(d, is_weekly))}</td><td class="num">${v:.2f}</td>'
+                       f'<td class="num flat">—</td></tr>')
+            m = datetime.strptime(pd_, "%Y-%m-%d")
+            missing = f"{m.year + (m.month // 12)}-{m.month % 12 + 1:02d}-01"
+            if not is_weekly and missing < d:
+                note = " (government shutdown)" if missing == "2025-10-01" else ""
+                out.append(f'<tr><td>{e(fmt_date(missing, False))}</td>'
+                           f'<td class="num flat" colspan="2">Not published{note}</td></tr>')
+            continue
         ch = pct(v, prev)
         cls = trend(v, prev)
         out.append(f'<tr><td>{e(fmt_date(d, is_weekly))}</td><td class="num">${v:.2f}</td>'
@@ -349,10 +363,19 @@ def item_page(item, items, history, week):
     series = history.get(iid) or []
     t     = trend(item["current"], item["previous"])
     chg   = pct(item["current"], item["previous"])
-    yoy   = pct(item["current"], item["yearAgo"])
+    has_yoy = item.get("yearAgo") is not None
+    yoy   = pct(item["current"], item["yearAgo"]) if has_yoy else 0.0
     arrow = {"up": "↑", "down": "↓", "flat": "→"}[t]
     sign  = "+" if chg >= 0 else ""
     ysign = "+" if yoy >= 0 else ""
+    yoy_desc = f", {ysign}{yoy:.1f}% vs a year ago" if has_yoy else ""
+    if has_yoy:
+        yoy_stats = (f'<div class="stat"><div class="stat-label">A year ago</div><div class="stat-value">${item["yearAgo"]:.2f}</div></div>\n'
+                     f'      <div class="stat"><div class="stat-label">vs a year ago</div><div class="stat-value">{ysign}{yoy:.1f}%</div></div>')
+    else:
+        yoy_stats = ('<div class="stat"><div class="stat-label">A year ago</div><div class="stat-value">Not available</div></div>')
+    yoy_note = (f'\n    <p class="asof">Year-ago price: {e(item.get("yearAgoNote") or "no reading was published for that period.")}</p>'
+                if not has_yoy else "")
     hi_v  = max((v for _, v in series), default=item["current"])
     lo_v  = min((v for _, v in series), default=item["current"])
     span  = (f"{len(series)} {'weeks' if is_wk else 'months'}") if series else ""
@@ -363,7 +386,7 @@ def item_page(item, items, history, week):
 
     title = f"{c['slug_title']} This Week: ${item['current']:.2f} {c['per']} | What Did Eggs Do Now?"
     desc  = (f"The U.S. average price of {item['name'].lower()} is ${item['current']:.2f} {c['per']} "
-             f"({sign}{chg:.1f}% vs {period_word(iid)}, {ysign}{yoy:.1f}% vs a year ago). "
+             f"({sign}{chg:.1f}% vs {period_word(iid)}{yoy_desc}). "
              f"Price history, what drives {item['name'].lower()} prices, and ways to save.")
     og_title = f"{item['emoji']} {item['name']} — ${item['current']:.2f} {c['per']} this week"
     ver   = f"{item['current']}-{item['previous']}".replace(".", "")
@@ -394,11 +417,10 @@ def item_page(item, items, history, week):
     </div>
     <div class="stats">
       <div class="stat"><div class="stat-label">{'Last week' if is_wk else 'Last month'}</div><div class="stat-value">${item['previous']:.2f}</div></div>
-      <div class="stat"><div class="stat-label">A year ago</div><div class="stat-value">${item['yearAgo']:.2f}</div></div>
-      <div class="stat"><div class="stat-label">vs a year ago</div><div class="stat-value">{ysign}{yoy:.1f}%</div></div>
+      {yoy_stats}
     </div>
     <p class="snark">{e(item['snark'])}</p>
-    <p class="asof">Latest {freq} reading: {e(asof)}. Source: {src[0]} via FRED.</p>
+    <p class="asof">Latest {freq} reading: {e(asof)}. Source: {src[0]} via FRED.</p>{yoy_note}
   </div>
 
   <p style="margin-top:28px;">{e(c['intro'])}</p>

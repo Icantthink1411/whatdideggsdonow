@@ -411,18 +411,37 @@ def fetch_observations(fred_id, api_key, limit=80):
     )
     resp = requests.get(url, timeout=15)
     resp.raise_for_status()
-    data = resp.json()
-    return [o for o in data["observations"] if o["value"] not in (".", "")]
+    return resp.json()["observations"]
 
 
 def get_year_ago_value(observations, current_date_str, multiplier):
-    """Find the observation closest to one year before current_date_str."""
-    target = datetime.strptime(current_date_str, "%Y-%m-%d") - timedelta(days=365)
-    valid = [(datetime.strptime(o["date"], "%Y-%m-%d"), float(o["value"])) for o in observations]
-    if not valid:
-        return None
-    closest_date, closest_val = min(valid, key=lambda x: abs((x[0] - target).days))
-    return round(closest_val * multiplier, 2)
+    """Return (value, note) for the reading exactly one year before current_date_str.
+
+    Monthly series (BLS): the same month one year earlier, nothing else.
+    Weekly series (EIA): the reading within 4 days of 52 weeks earlier.
+    If that reading is missing (for example BLS published no October 2025
+    prices because of the 2025 government shutdown), value is None and note
+    says why, so the site never labels a different month as "a year ago".
+    `observations` must still include blank ("." / "") values.
+    """
+    current = datetime.strptime(current_date_str, "%Y-%m-%d")
+    dated = [(datetime.strptime(o["date"], "%Y-%m-%d"), o["value"]) for o in observations]
+    weekly = len(dated) > 1 and (dated[0][0] - dated[1][0]).days < 20
+
+    if weekly:
+        target = current - timedelta(weeks=52)
+        match = [v for d, v in dated if abs((d - target).days) <= 4]
+        label = f"the week of {target:%b} {target.day}, {target.year}"
+    else:
+        match = [v for d, v in dated if d.year == current.year - 1 and d.month == current.month]
+        label = f"{current:%B} {current.year - 1}"
+
+    if match and match[0] not in (".", ""):
+        return round(float(match[0]) * multiplier, 2), None
+    note = f"No {label} reading was published"
+    if not weekly and current.year - 1 == 2025 and current.month == 10:
+        note += " (BLS did not collect October 2025 prices during the government shutdown)"
+    return None, note + "."
 
 
 def fetch_item(series_config, api_key):
@@ -433,13 +452,14 @@ def fetch_item(series_config, api_key):
     print(f"  Fetching {series_config['name']:<20}", end="")
 
     try:
-        obs = fetch_observations(fred_id, api_key, limit=80)
+        all_obs = fetch_observations(fred_id, api_key, limit=80)
+        obs = [o for o in all_obs if o["value"] not in (".", "")]
         if len(obs) < 2:
             raise ValueError("Not enough observations returned")
 
         current  = round(float(obs[0]["value"]) * multiplier, 2)
         previous = round(float(obs[1]["value"]) * multiplier, 2)
-        year_ago = get_year_ago_value(obs, obs[0]["date"], multiplier)
+        year_ago, year_ago_note = get_year_ago_value(all_obs, obs[0]["date"], multiplier)
         history  = [round(float(o["value"]) * multiplier, 2) for o in reversed(obs[:6])]
 
         t = trend(current, previous)
@@ -454,7 +474,8 @@ def fetch_item(series_config, api_key):
             "emoji": series_config["emoji"],
             "current": current,
             "previous": previous,
-            "yearAgo": year_ago or FALLBACKS[series_config["id"]]["yearAgo"],
+            "yearAgo": year_ago,
+            "yearAgoNote": year_ago_note,
             "history": history,
             "snark": snark,
             # Dated readings for the item pages (oldest first); not written to index.html
@@ -483,6 +504,10 @@ def format_week(dt):
     return dt.strftime("%B {day}, %Y").replace("{day}", str(dt.day))
 
 
+def js_num(v):
+    return "null" if v is None else v
+
+
 def update_html(html_path, items, week_str):
     """Replace FALLBACK_WEEK and FALLBACK_ITEMS in index.html."""
     with open(html_path, "r", encoding="utf-8") as f:
@@ -500,10 +525,13 @@ def update_html(html_path, items, week_str):
     for item in items:
         history_str = ", ".join(str(h) for h in item["history"])
         snark_escaped = item["snark"].replace('"', '\\"')
+        note_line = (f'    yearAgoNote: {json.dumps(item["yearAgoNote"], ensure_ascii=False)},\n'
+                     if item.get("yearAgoNote") else "")
         lines.append(
             f'  {{\n'
             f'    id: "{item["id"]}", name: "{item["name"]}", unit: "{item["unit"]}", emoji: "{item["emoji"]}",\n'
-            f'    current: {item["current"]}, previous: {item["previous"]}, yearAgo: {item["yearAgo"]},\n'
+            f'    current: {item["current"]}, previous: {item["previous"]}, yearAgo: {js_num(item.get("yearAgo"))},\n'
+            f'{note_line}'
             f'    history: [{history_str}],\n'
             f'    snark: "{snark_escaped}"\n'
             f'  }},'

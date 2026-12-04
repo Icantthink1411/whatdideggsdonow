@@ -946,7 +946,7 @@ function renderAll(items, week) {
       <div class="spotlight-headline">${spotlight.name} ${spotVerb} ${fmtPct(pct(spotlight.current, spotlight.previous))}</div>
       <div class="spotlight-detail">
         Now at <strong>$${spotlight.current.toFixed(2)}</strong> vs. $${spotlight.previous.toFixed(2)} last period —
-        and <strong>${spotYoyStr} compared to this time last year</strong>.
+        ${spotlight.yearAgo == null ? "" : `and <strong>${spotYoyStr} compared to this time last year</strong>.`}
         ${spotDir === "up" ? "The numbers are not playing." : spotDir === "down" ? "A bright spot in an otherwise grim receipt." : "Stability. Unnerving but appreciated."}
       </div>
     </div>
@@ -1001,7 +1001,9 @@ function renderAll(items, week) {
         <span class="current-price">$${item.current.toFixed(2)}</span>
         <span class="prev-price">$${item.previous.toFixed(2)}</span>
       </div>
-      <div class="year-ago">vs. a year ago: <strong>$${item.yearAgo.toFixed(2)}</strong> (${fmtPct(yoy)} YoY)</div>
+      <div class="year-ago">${item.yearAgo == null
+        ? `vs. a year ago: <strong>not available</strong> <span title="${item.yearAgoNote || ''}" style="cursor:help;">(no data was published for that month ⓘ)</span>`
+        : `vs. a year ago: <strong>$${item.yearAgo.toFixed(2)}</strong> (${fmtPct(yoy)} YoY)`}</div>
       <div class="snark">${item.snark}</div>
       <div class="card-share">
         <a href="${xUrl}" target="_blank" rel="noopener" class="card-share-btn">𝕏 Share this</a>
