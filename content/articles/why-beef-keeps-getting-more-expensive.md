@@ -35,6 +35,12 @@ Normally, high prices push people to buy less, and that brings prices down. With
 
 Not soon, most likely. Ranchers only rebuild herds when they're confident prices will stay high long enough to pay off, and even when they start, it takes years for those extra calves to reach the grocery store. For now, the cattle cycle points to high beef prices lasting a while.
 
+## Why chicken and pork bounce back faster
+
+It helps to compare beef with other meats. Chicken breast peaked at $4.75 a pound in September 2022 and was down to about $4.02 by November 2026. Bacon peaked at $7.61 a pound in October 2022 and has since come down too.
+
+The difference is how fast the animals grow. A broiler chicken reaches market weight in about six to seven weeks, and a hog in about six months. When chicken or pork prices rise, farmers can raise more animals and bring them to market within months. With cattle, the same decision takes years to pay off. That's why beef prices can stay high long after other meat prices have cooled.
+
 ## Ways to stretch your beef budget
 
 - **Buy family packs and freeze them.** Bigger packs almost always cost less per pound.

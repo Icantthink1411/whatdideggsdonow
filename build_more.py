@@ -319,6 +319,14 @@ def article_pages():
     arts = []
     for p in glob.glob(os.path.join(ARTICLE_DIR, "*.md")):
         meta, body = read_front_matter(p)
+        show_all = os.environ.get("SHOW_DRAFTS")
+        if meta.get("status", "").lower() == "draft" and not show_all:
+            continue  # drafts are skipped until "status: draft" is removed
+        if meta.get("publish"):
+            # scheduled: appears on the first build on or after its publish date (the Sunday job)
+            if meta["publish"] > date.today().isoformat() and not show_all:
+                continue
+            meta["date"] = meta["publish"]
         slug = os.path.splitext(os.path.basename(p))[0]
         arts.append({**meta, "slug": slug, "body": body})
     arts.sort(key=lambda a: a["date"], reverse=True)
@@ -400,7 +408,7 @@ def homepage(items, week, latest_recap, arts):
     html = fill_block(html, "RECAP", recap)
     cards = "".join(
         f'\n      <a class="article-card" href="/articles/{a["slug"]}"><div class="t">{e(a["title"])}</div>'
-        f'<div class="d">{e(a["description"])}</div><div class="r">Read the article →</div></a>' for a in arts)
+        f'<div class="d">{e(a["description"])}</div><div class="r">Read the article →</div></a>' for a in arts[:4])
     articles = (f"""
   <div class="articles-block">
     <div class="articles-head"><h2>The story behind the prices</h2><a href="/articles/">All articles →</a></div>
