@@ -515,6 +515,35 @@ def item_page(item, items, history, week, dl=None):
             {"@type": "ListItem", "position": 3, "name": item["name"], "item": f"{SITE_URL}/prices/{iid}"},
         ],
     }
+    if dl:
+        # Dataset markup so the CSV can be found in Google Dataset Search
+        site_org = {"@type": "Organization", "name": "What Did Eggs Do Now?", "url": f"{SITE_URL}/"}
+        dataset = {
+            "@context": "https://schema.org",
+            "@type": "Dataset",
+            "name": f"Average Price of {item['name']} in the U.S., {dl['first'][:4]} to present ({freq})",
+            "description": (f"{'Weekly' if is_wk else 'Monthly'} U.S. average retail price of {item['name'].lower()} "
+                            f"({item['unit']}) from {fmt_date(dl['first'], is_wk)} to {fmt_date(dl['last'], is_wk)}, "
+                            f"{dl['rows']} observations. Source: {src[0]}, retrieved from FRED (Federal Reserve Bank "
+                            f"of St. Louis) series {dl['fred_id']}."
+                            + (f" Values are FRED's per-pound price multiplied by {dl['multiplier']:g}." if dl["multiplier"] != 1 else "")
+                            + " Periods with no published price are left blank. Updated weekly."),
+            "url": f"{SITE_URL}/prices/{iid}",
+            "keywords": [f"{item['name'].lower()} prices", f"average price of {item['name'].lower()}",
+                         "grocery prices" if not is_wk else "fuel prices", "inflation", "consumer prices",
+                         "BLS" if c["source"] == "BLS" else "EIA", "FRED"],
+            "creator": site_org,
+            "publisher": site_org,
+            "isBasedOn": f"https://fred.stlouisfed.org/series/{dl['fred_id']}",
+            "isAccessibleForFree": True,
+            "temporalCoverage": f"{dl['first']}/{dl['last']}",
+            "spatialCoverage": {"@type": "Place", "name": "United States"},
+            "variableMeasured": f"Average retail price in U.S. dollars, {item['unit']}",
+            "dateModified": dl["last"],
+            "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv",
+                              "contentUrl": f"{SITE_URL}/downloads/{iid}.csv"}],
+        }
+        json_ld = [json_ld, dataset]
     out = page(title, desc, f"/prices/{iid}", body,
                og_title=og_title,
                og_desc=f"{sign}{chg:.1f}% vs {period_word(iid)}. {item['snark']}",
