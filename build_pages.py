@@ -397,7 +397,8 @@ def data_block(item, c, src, is_wk, dl):
   <h2 id="data">Download the data</h2>
   <p>The full {freq} price history for {e(name.lower())} since {fmt_date(dl['first'], is_wk)}, {dl['rows']:,} rows,
      as a CSV file that opens in Excel, Google Sheets, R, or any stats software. Columns: <code>date</code> and
-     <code>price_usd</code> ({e(item['unit'])}).{adj}{gaps} The file updates every Sunday.</p>
+     <code>price_usd</code> ({e(item['unit'])}).{adj}{gaps} The file updates every Sunday. The data is U.S. government data and is free to use (public domain,
+     <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>).</p>
   <a class="dl-btn" href="/downloads/{iid}.csv" download><span aria-hidden="true">↓</span> Download {e(name.lower())} prices (CSV)</a>
   <p class="asof">Original series: <a href="{fred}" target="_blank" rel="noopener">FRED {dl['fred_id']}</a>, from the {src[0]}.</p>
 
@@ -536,6 +537,7 @@ def item_page(item, items, history, week, dl=None):
             "publisher": site_org,
             "isBasedOn": f"https://fred.stlouisfed.org/series/{dl['fred_id']}",
             "isAccessibleForFree": True,
+            "license": "https://creativecommons.org/publicdomain/zero/1.0/",
             "temporalCoverage": f"{dl['first']}/{dl['last']}",
             "spatialCoverage": {"@type": "Place", "name": "United States"},
             "variableMeasured": f"Average retail price in U.S. dollars, {item['unit']}",
