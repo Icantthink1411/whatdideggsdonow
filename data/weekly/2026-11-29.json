@@ -1,0 +1,106 @@
+{
+ "week": "2026-11-29",
+ "updated": "November 29, 2026",
+ "commit": "bc83c7c",
+ "items": [
+  {
+   "id": "eggs",
+   "name": "Eggs",
+   "unit": "1 dozen, Grade A Large",
+   "emoji": "🥚",
+   "current": 2.32,
+   "previous": 2.27,
+   "snark": "Eggs cost more than last week. The chickens were asked for comment. The chickens laid another egg and charged us for it."
+  },
+  {
+   "id": "milk",
+   "name": "Milk",
+   "unit": "1 gallon, whole",
+   "emoji": "🥛",
+   "current": 4.1,
+   "previous": 4.11,
+   "snark": "Holding steady. The cows are in an unreadable mood. The cows are always in an unreadable mood."
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "unit": "1 lb, salted",
+   "emoji": "🧈",
+   "current": 3.98,
+   "previous": 3.96,
+   "snark": "Butter up again. Toast is a luxury item now. Act accordingly and grieve accordingly."
+  },
+  {
+   "id": "bread",
+   "name": "Bread",
+   "unit": "1 loaf, white sandwich",
+   "emoji": "🍞",
+   "current": 2.33,
+   "previous": 2.29,
+   "snark": "Bread went up. BREAD. The food of the people. The last refuge. Bread has betrayed us."
+  },
+  {
+   "id": "beef",
+   "name": "Ground Beef",
+   "unit": "1 lb, 80/20",
+   "emoji": "🥩",
+   "current": 6.75,
+   "previous": 6.79,
+   "snark": "Beef dipped. A rare and beautiful win for people who just want a normal, affordable dinner."
+  },
+  {
+   "id": "chicken",
+   "name": "Chicken Breast",
+   "unit": "1 lb, boneless skinless",
+   "emoji": "🍗",
+   "current": 4.1,
+   "previous": 4.2,
+   "snark": "Down a bit. Chicken remains the sensible choice and has earned every ounce of our loyalty."
+  },
+  {
+   "id": "bacon",
+   "name": "Bacon",
+   "unit": "1 lb, sliced",
+   "emoji": "🥓",
+   "current": 6.69,
+   "previous": 6.76,
+   "snark": "Bacon dipped. Treat yourself. You have been through a lot and the bacon is cheaper. Go."
+  },
+  {
+   "id": "coffee",
+   "name": "Coffee",
+   "unit": "1 lb, ground roast",
+   "emoji": "☕",
+   "current": 9.25,
+   "previous": 9.33,
+   "snark": "Down this week. Start the morning correctly. Prices cooperated. Everything is fine for now."
+  },
+  {
+   "id": "oj",
+   "name": "Orange Juice",
+   "unit": "16 oz, frozen concentrate",
+   "emoji": "🍊",
+   "current": 4.82,
+   "previous": 4.87,
+   "snark": "Down this week. OJ is briefly reasonable. This is temporary but it is real and we are drinking it."
+  },
+  {
+   "id": "gas",
+   "name": "Regular Gas",
+   "unit": "1 gallon",
+   "emoji": "⛽",
+   "current": 3.64,
+   "previous": 3.81,
+   "snark": "Cheaper this week. Fill the tank. Do it without looking at the total. You've earned the ignorance."
+  },
+  {
+   "id": "diesel",
+   "name": "Diesel",
+   "unit": "1 gallon",
+   "emoji": "🚛",
+   "current": 5.7,
+   "previous": 5.94,
+   "snark": "Went down. The supply chain is catching a break. That break will reach you eventually through a complex series of tubes."
+  }
+ ]
+}

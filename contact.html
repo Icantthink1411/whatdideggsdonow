@@ -41,6 +41,9 @@
                     justify-content:space-between; flex-wrap:wrap; gap:16px; }
     .logo-link { text-decoration:none; }
     .logo { font-family:'Chewy',sans-serif; font-size:clamp(20px,3vw,32px); font-weight:800; color:var(--yolk); }
+    .top-nav { display:flex; gap:18px; flex-wrap:wrap; }
+    .top-nav a { color:#aaa; font-size:14px; text-decoration:none; font-weight:500; }
+    .top-nav a:hover { color:var(--yolk); }
     .back-link { color:#aaa; font-size:14px; text-decoration:none; font-weight:500; }
     .back-link:hover { color:var(--yolk); }
     .main { max-width:780px; margin:0 auto; padding:40px 24px 80px; }
@@ -102,7 +105,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a href="/" class="logo-link"><div class="logo">🥚 What Did Eggs Do Now?</div></a>
-    <a href="/" class="back-link">← This week's prices</a>
+    <nav class="top-nav"><a href="/">This Week</a><a href="/prices/">Prices</a><a href="/weekly/">Weekly Recaps</a><a href="/articles/">Articles</a><a href="/about">About</a></nav>
   </div>
 </header>
 <main class="main">
@@ -142,6 +145,8 @@
   <nav class="footer-nav">
     <a href="/">Home</a>
     <a href="/prices/">All Prices</a>
+    <a href="/weekly/">Weekly Recaps</a>
+    <a href="/articles/">Articles</a>
     <a href="/about">About</a>
     <a href="/contact">Contact</a>
     <a href="/privacy">Privacy Policy</a>

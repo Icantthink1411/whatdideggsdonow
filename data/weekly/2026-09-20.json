@@ -1,0 +1,106 @@
+{
+ "week": "2026-09-20",
+ "updated": "September 20, 2026",
+ "commit": "9ff1421",
+ "items": [
+  {
+   "id": "eggs",
+   "name": "Eggs",
+   "unit": "1 dozen, Grade A Large",
+   "emoji": "🥚",
+   "current": 2.27,
+   "previous": 2.19,
+   "snark": "Eggs up again. At this point the chickens are running a cartel and the government is doing nothing about it."
+  },
+  {
+   "id": "milk",
+   "name": "Milk",
+   "unit": "1 gallon, whole",
+   "emoji": "🥛",
+   "current": 4.23,
+   "previous": 4.31,
+   "snark": "Dropped a bit. A quiet win. A suspicious win. But a win."
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "unit": "1 lb, salted",
+   "emoji": "🧈",
+   "current": 4.02,
+   "previous": 3.92,
+   "snark": "More expensive this week. Butter has fully transitioned from staple to splurge and it feels great about that."
+  },
+  {
+   "id": "bread",
+   "name": "Bread",
+   "unit": "1 loaf, white sandwich",
+   "emoji": "🍞",
+   "current": 2.28,
+   "previous": 2.27,
+   "snark": "Flat. Bread is not making headlines. This is the greatest compliment bread has ever received."
+  },
+  {
+   "id": "beef",
+   "name": "Ground Beef",
+   "unit": "1 lb, 80/20",
+   "emoji": "🥩",
+   "current": 6.92,
+   "previous": 6.88,
+   "snark": "More expensive this week. Ground beef has decided it's a premium product. It is wrong but it is winning."
+  },
+  {
+   "id": "chicken",
+   "name": "Chicken Breast",
+   "unit": "1 lb, boneless skinless",
+   "emoji": "🍗",
+   "current": 4.17,
+   "previous": 4.15,
+   "snark": "No change. Chicken continues to be dependable in a deeply undependable economy. A true ally."
+  },
+  {
+   "id": "bacon",
+   "name": "Bacon",
+   "unit": "1 lb, sliced",
+   "emoji": "🥓",
+   "current": 6.61,
+   "previous": 6.58,
+   "snark": "Bacon holding steady. The pan is ready. The price is stable. The weekend is happening. Go."
+  },
+  {
+   "id": "coffee",
+   "name": "Coffee",
+   "unit": "1 lb, ground roast",
+   "emoji": "☕",
+   "current": 9.3,
+   "previous": 9.32,
+   "snark": "Flat. The beans are in a neutral arc. The mug is full. This is as good as things get."
+  },
+  {
+   "id": "oj",
+   "name": "Orange Juice",
+   "unit": "16 oz, frozen concentrate",
+   "emoji": "🍊",
+   "current": 4.82,
+   "previous": 4.87,
+   "snark": "Down this week. OJ is briefly reasonable. This is temporary but it is real and we are drinking it."
+  },
+  {
+   "id": "gas",
+   "name": "Regular Gas",
+   "unit": "1 gallon",
+   "emoji": "⛽",
+   "current": 4.32,
+   "previous": 4.16,
+   "snark": "Higher this week. The gas station is the first punch of a grocery run that keeps punching the whole time."
+  },
+  {
+   "id": "diesel",
+   "name": "Diesel",
+   "unit": "1 gallon",
+   "emoji": "🚛",
+   "current": 6.29,
+   "previous": 5.97,
+   "snark": "Diesel up. Everything you buy arrived on a truck. That truck now costs more to run. You'll be paying for that."
+  }
+ ]
+}

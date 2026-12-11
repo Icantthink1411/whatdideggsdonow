@@ -1,0 +1,106 @@
+{
+ "week": "2026-12-06",
+ "updated": "December 6, 2026",
+ "commit": "d094a23",
+ "items": [
+  {
+   "id": "eggs",
+   "name": "Eggs",
+   "unit": "1 dozen, Grade A Large",
+   "emoji": "🥚",
+   "current": 2.32,
+   "previous": 2.27,
+   "snark": "The chickens raised their rates again. They have no union, no oversight, and apparently no shame."
+  },
+  {
+   "id": "milk",
+   "name": "Milk",
+   "unit": "1 gallon, whole",
+   "emoji": "🥛",
+   "current": 4.1,
+   "previous": 4.11,
+   "snark": "Flat. The cows issued no statement and we respect the professionalism of that."
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "unit": "1 lb, salted",
+   "emoji": "🧈",
+   "current": 3.98,
+   "previous": 3.96,
+   "snark": "Up. The stick of butter has decided it's a luxury good. The stick of butter is winning."
+  },
+  {
+   "id": "bread",
+   "name": "Bread",
+   "unit": "1 loaf, white sandwich",
+   "emoji": "🍞",
+   "current": 2.33,
+   "previous": 2.29,
+   "snark": "More expensive. The loaf has looked at the economic climate and decided to participate. Awful."
+  },
+  {
+   "id": "beef",
+   "name": "Ground Beef",
+   "unit": "1 lb, 80/20",
+   "emoji": "🥩",
+   "current": 6.75,
+   "previous": 6.79,
+   "snark": "Beef came down. The grill is calling. The taco is calling. Everything is calling. Go."
+  },
+  {
+   "id": "chicken",
+   "name": "Chicken Breast",
+   "unit": "1 lb, boneless skinless",
+   "emoji": "🍗",
+   "current": 4.1,
+   "previous": 4.2,
+   "snark": "Dropped slightly. Chicken is out here doing the work that beef and fish refuse to do. A hero."
+  },
+  {
+   "id": "bacon",
+   "name": "Bacon",
+   "unit": "1 lb, sliced",
+   "emoji": "🥓",
+   "current": 6.69,
+   "previous": 6.76,
+   "snark": "Down this week. The breakfast situation is improving. Don't get used to it but do enjoy it."
+  },
+  {
+   "id": "coffee",
+   "name": "Coffee",
+   "unit": "1 lb, ground roast",
+   "emoji": "☕",
+   "current": 9.25,
+   "previous": 9.33,
+   "snark": "Down a bit. The morning is briefly affordable. Brew an extra cup. You've genuinely earned it."
+  },
+  {
+   "id": "oj",
+   "name": "Orange Juice",
+   "unit": "16 oz, frozen concentrate",
+   "emoji": "🍊",
+   "current": 4.82,
+   "previous": 4.87,
+   "snark": "Down this week. OJ is briefly reasonable. This is temporary but it is real and we are drinking it."
+  },
+  {
+   "id": "gas",
+   "name": "Regular Gas",
+   "unit": "1 gallon",
+   "emoji": "⛽",
+   "current": 3.5,
+   "previous": 3.64,
+   "snark": "Down this week. The commute is marginally less painful. We celebrate every marginal thing we can."
+  },
+  {
+   "id": "diesel",
+   "name": "Diesel",
+   "unit": "1 gallon",
+   "emoji": "🚛",
+   "current": 5.47,
+   "previous": 5.7,
+   "snark": "Dropped slightly. When diesel drops, hope springs. Slowly. Through a seventeen-step logistics network."
+  }
+ ]
+}

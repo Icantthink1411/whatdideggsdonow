@@ -1,0 +1,106 @@
+{
+ "week": "2026-09-27",
+ "updated": "September 27, 2026",
+ "commit": "d11b8bc",
+ "items": [
+  {
+   "id": "eggs",
+   "name": "Eggs",
+   "unit": "1 dozen, Grade A Large",
+   "emoji": "🥚",
+   "current": 2.27,
+   "previous": 2.19,
+   "snark": "Up again. The egg is now a luxury item. The egg. We have failed as a civilization."
+  },
+  {
+   "id": "milk",
+   "name": "Milk",
+   "unit": "1 gallon, whole",
+   "emoji": "🥛",
+   "current": 4.23,
+   "previous": 4.31,
+   "snark": "Went down a bit. The cows and the chickens are clearly not coordinating. Good. Let them fight."
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "unit": "1 lb, salted",
+   "emoji": "🧈",
+   "current": 4.02,
+   "previous": 3.92,
+   "snark": "Butter costs more. The audacity of a dairy product to do this to us is genuinely staggering."
+  },
+  {
+   "id": "bread",
+   "name": "Bread",
+   "unit": "1 loaf, white sandwich",
+   "emoji": "🍞",
+   "current": 2.28,
+   "previous": 2.27,
+   "snark": "Bread is stable. Bless bread. Bread is fine. Bread is the only thing that is fine."
+  },
+  {
+   "id": "beef",
+   "name": "Ground Beef",
+   "unit": "1 lb, 80/20",
+   "emoji": "🥩",
+   "current": 6.92,
+   "previous": 6.88,
+   "snark": "Went up. The backyard grill is becoming a financial commitment we need to sit down and discuss."
+  },
+  {
+   "id": "chicken",
+   "name": "Chicken Breast",
+   "unit": "1 lb, boneless skinless",
+   "emoji": "🍗",
+   "current": 4.17,
+   "previous": 4.15,
+   "snark": "Chicken holding steady. The budget protein maintains its dignity in a world that has none."
+  },
+  {
+   "id": "bacon",
+   "name": "Bacon",
+   "unit": "1 lb, sliced",
+   "emoji": "🥓",
+   "current": 6.61,
+   "previous": 6.58,
+   "snark": "Bacon holding steady. The pan is ready. The price is stable. The weekend is happening. Go."
+  },
+  {
+   "id": "coffee",
+   "name": "Coffee",
+   "unit": "1 lb, ground roast",
+   "emoji": "☕",
+   "current": 9.3,
+   "previous": 9.32,
+   "snark": "Unchanged. Coffee didn't get more expensive this week. That's the bar now and we cleared it."
+  },
+  {
+   "id": "oj",
+   "name": "Orange Juice",
+   "unit": "16 oz, frozen concentrate",
+   "emoji": "🍊",
+   "current": 4.82,
+   "previous": 4.87,
+   "snark": "Went down. Someone had a good harvest and made a good decision and we are grateful beyond words."
+  },
+  {
+   "id": "gas",
+   "name": "Regular Gas",
+   "unit": "1 gallon",
+   "emoji": "⛽",
+   "current": 4.48,
+   "previous": 4.32,
+   "snark": "Went up. Everything you buy arrived on a truck. The truck noticed. The truck is billing accordingly."
+  },
+  {
+   "id": "diesel",
+   "name": "Diesel",
+   "unit": "1 gallon",
+   "emoji": "🚛",
+   "current": 6.53,
+   "previous": 6.29,
+   "snark": "Up again. Somewhere a logistics manager is on the phone and the person on the other end is also on hold."
+  }
+ ]
+}

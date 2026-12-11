@@ -62,7 +62,11 @@ SERIF_B = _font("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", os.path
 def load_site_data(path=os.path.join(ROOT, "index.html")):
     """Return (items, week_string) from the FALLBACK data in index.html."""
     with open(path, encoding="utf-8") as f:
-        page = f.read()
+        return parse_site_html(f.read())
+
+
+def parse_site_html(page):
+    """Return (items, week_string) from the FALLBACK data in a copy of index.html."""
     week  = re.search(r'const FALLBACK_WEEK = "([^"]+)";', page).group(1)
     block = re.search(r"const FALLBACK_ITEMS = (\[[\s\S]+?\]);", page).group(1)
     # JS object literal -> JSON: quote bare keys (not inside strings), drop trailing commas
@@ -171,6 +175,9 @@ CSS = """
                     justify-content:space-between; flex-wrap:wrap; gap:16px; }
     .logo-link { text-decoration:none; }
     .logo { font-family:'Chewy',sans-serif; font-size:clamp(20px,3vw,32px); font-weight:800; color:var(--yolk); }
+    .top-nav { display:flex; gap:18px; flex-wrap:wrap; }
+    .top-nav a { color:#aaa; font-size:14px; text-decoration:none; font-weight:500; }
+    .top-nav a:hover { color:var(--yolk); }
     .back-link { color:#aaa; font-size:14px; text-decoration:none; font-weight:500; }
     .back-link:hover { color:var(--yolk); }
     .main { max-width:780px; margin:0 auto; padding:40px 24px 80px; }
@@ -271,7 +278,7 @@ def page(title, description, path, body, og_title=None, og_desc=None, og_image=N
 <header class="site-header">
   <div class="header-inner">
     <a href="/" class="logo-link"><div class="logo">🥚 What Did Eggs Do Now?</div></a>
-    <a href="/" class="back-link">← This week's prices</a>
+    <nav class="top-nav"><a href="/">This Week</a><a href="/prices/">Prices</a><a href="/weekly/">Weekly Recaps</a><a href="/articles/">Articles</a><a href="/about">About</a></nav>
   </div>
 </header>
 <main class="main">
@@ -283,6 +290,8 @@ def page(title, description, path, body, og_title=None, og_desc=None, og_image=N
   <nav class="footer-nav">
     <a href="/">Home</a>
     <a href="/prices/">All Prices</a>
+    <a href="/weekly/">Weekly Recaps</a>
+    <a href="/articles/">Articles</a>
     <a href="/about">About</a>
     <a href="/contact">Contact</a>
     <a href="/privacy">Privacy Policy</a>
@@ -489,11 +498,12 @@ def hub_page(items, week):
     write(os.path.join(PRICES, "index.html"), out)
 
 
-def sitemap(items):
+def sitemap(items, extra=()):
     static = [("/", TODAY, "weekly", "1.0"), ("/prices/", TODAY, "weekly", "0.9")]
     static += [(f"/prices/{it['id']}", TODAY, "weekly", "0.8") for it in items]
     for path, fname in (("/about", "about.html"), ("/contact", "contact.html"), ("/privacy", "privacy.html")):
         static.append((path, file_date(fname), "yearly", "0.4"))
+    static += list(extra)
     urls = "".join(f"""
   <url>
     <loc>{SITE_URL}{p}</loc>
@@ -533,7 +543,9 @@ def main():
         item_page(it, items, history, week)
         print(f"  built /prices/{it['id']}  (+ og image)")
     hub_page(items, week)
-    sitemap(items)
+    import build_more
+    extra = build_more.build_all(items, week, history)
+    sitemap(items, extra)
     print(f"Done: {len(items)} item pages, /prices/ hub, sitemap.xml (week of {week})")
 
 

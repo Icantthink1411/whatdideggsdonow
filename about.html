@@ -6,7 +6,7 @@
   <title>About — What Did Eggs Do Now? | Weekly Grocery Price Tracker</title>
   <meta name="description" content="What Did Eggs Do Now? tracks national average grocery prices — eggs, milk, butter, bread, beef, chicken, bacon, coffee, orange juice, gas and diesel. Data sourced from FRED, BLS, and EIA." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥚</text></svg>" />
-  <meta name="last-updated" content="2026-11-29" />
+  <meta name="last-updated" content="2026-12-10" />
   <link rel="canonical" href="https://whatdideggsdonow.com/about" />
   <meta property="og:title" content="About — What Did Eggs Do Now?" />
   <meta property="og:description" content="A free tracker of national average grocery prices. Sourced from FRED, BLS, and EIA data. Food prices update monthly; gas and diesel update weekly." />
@@ -49,6 +49,9 @@
     }
     .logo-link { text-decoration: none; }
     .logo { font-family: 'Chewy', sans-serif; font-size: clamp(20px, 3vw, 32px); font-weight: 800; color: var(--yolk); }
+    .top-nav { display:flex; gap:18px; flex-wrap:wrap; }
+    .top-nav a { color:#aaa; font-size:14px; text-decoration:none; font-weight:500; }
+    .top-nav a:hover { color:var(--yolk); }
     .back-link {
       color: #aaa; font-size: 14px; text-decoration: none; display: flex; align-items: center; gap: 6px;
     }
@@ -130,13 +133,14 @@
   </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1909404035899560"
      crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Joel Calvin","url":"https://www.jcalvincreative.com","description":"Founder of J. Calvin Creative; runs What Did Eggs Do Now?"}</script>
 </head>
 <body>
 
 <header class="site-header">
   <div class="header-inner">
     <a href="/" class="logo-link"><div class="logo">🥚 What Did Eggs Do Now?</div></a>
-    <a href="/" class="back-link">← Back to this week's prices</a>
+    <nav class="top-nav"><a href="/">This Week</a><a href="/prices/">Prices</a><a href="/weekly/">Weekly Recaps</a><a href="/articles/">Articles</a><a href="/about">About</a></nav>
   </div>
 </header>
 
@@ -202,8 +206,9 @@
   <h2>Why track gas and diesel too?</h2>
   <p>Because everything you buy arrived on a truck, and that truck runs on diesel. Fuel prices are not a grocery item, but they are a grocery price driver. When diesel spikes, transportation costs rise, and those costs get passed along the supply chain until they land in your cart. Tracking fuel alongside food prices gives a more complete picture of what's actually driving the numbers.</p>
 
-  <h2>Who runs this site?</h2>
-  <p>This site is run independently by a person who got tired of being surprised at checkout. It is a public service, funded by a small amount of advertising and merchandise sales, and motivated entirely by the shared experience of staring at a receipt and feeling personally wronged by a carton of eggs.</p>
+  <h2 id="who">Who runs this site?</h2>
+  <p>What Did Eggs Do Now? is run by <strong>Joel Calvin</strong>, the founder of <a href="https://www.jcalvincreative.com" target="_blank" rel="noopener">J. Calvin Creative</a>. Joel started the site after one too many surprises at the checkout line, and wanted a single place to see what everyday prices were actually doing each week, without the spin.</p>
+  <p>Joel writes the articles and weekly notes on the site. The prices themselves come straight from government data and update automatically every Sunday. The site is funded by a small amount of advertising and merchandise sales.</p>
   <p>Questions, corrections, or tips: <a href="mailto:hello@whatdideggsdonow.com">hello@whatdideggsdonow.com</a></p>
 
   <div class="cta-block">
@@ -220,6 +225,8 @@
   <nav class="footer-nav">
     <a href="/">Home</a>
     <a href="/prices/">All Prices</a>
+    <a href="/weekly/">Weekly Recaps</a>
+    <a href="/articles/">Articles</a>
     <a href="/about">About</a>
     <a href="/contact">Contact</a>
     <a href="/privacy">Privacy Policy</a>

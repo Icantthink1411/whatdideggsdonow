@@ -537,6 +537,34 @@
       .share-bar { flex-wrap: wrap; gap: 6px; justify-content: center; }
       .share-bar-label { width: 100%; text-align: center; }
     }
+
+    /* Site menu, weekly recap card, article cards */
+    .home-nav { display:flex; gap:20px; flex-wrap:wrap; margin-right:8px; }
+    .home-nav a { color:#ccc; font-size:14px; font-weight:600; text-decoration:none; }
+    .home-nav a:hover { color:var(--yolk); }
+    @media (max-width: 600px) { .home-nav { width:100%; justify-content:center; margin-right:0; } }
+    .recap-card { background:var(--dark); color:#fff; border-radius:16px; padding:26px 28px; margin:0 0 40px;
+                  display:flex; gap:24px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+    .recap-eyebrow { font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--yolk); font-weight:700; }
+    .recap-title { font-family:'Chewy',sans-serif; font-size:28px; margin:4px 0 8px; color:#fff; }
+    .recap-card ul { margin:0 0 0 18px; color:#bbb; font-size:14px; line-height:1.7; }
+    .recap-actions { display:flex; flex-direction:column; gap:10px; align-items:flex-start; }
+    .recap-btn { background:var(--yolk); color:var(--dark); border-radius:100px; padding:12px 22px; font-weight:800;
+                 text-decoration:none; font-size:15px; white-space:nowrap; }
+    .recap-btn:hover { background:var(--yolk-dark); }
+    .recap-past { color:#aaa; font-size:13px; text-decoration:none; }
+    .recap-past:hover { color:var(--yolk); }
+    .articles-block { margin:0 0 40px; }
+    .articles-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px; gap:12px; }
+    .articles-head h2 { font-family:'Chewy',sans-serif; font-size:26px; }
+    .articles-head a { font-size:14px; font-weight:600; color:var(--dark); }
+    .article-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px; }
+    .article-card { display:block; text-decoration:none; background:#fff; border:1px solid var(--border); border-radius:14px;
+                    padding:20px; box-shadow:0 2px 16px rgba(0,0,0,0.06); transition:border-color .15s; }
+    .article-card:hover { border-color:var(--yolk); }
+    .article-card .t { font-size:16px; font-weight:700; color:var(--dark); line-height:1.35; }
+    .article-card .d { font-size:13px; color:var(--mid); line-height:1.55; margin:8px 0 10px; }
+    .article-card .r { font-size:13px; font-weight:700; color:var(--yolk-dark); }
   </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1909404035899560"
      crossorigin="anonymous"></script>
@@ -563,7 +591,8 @@
   <!-- Dark meta bar -->
   <div class="header-meta">
     <div class="header-meta-inner">
-      <div class="update-badge">Last updated: <span id="lastUpdated"></span></div>
+      <nav class="home-nav"><a href="/prices/">Prices</a><a href="/weekly/">Weekly Recaps</a><a href="/articles/">Articles</a><a href="/about">About</a></nav>
+      <div class="update-badge">Last updated: <span id="lastUpdated"><!--STATIC-UPDATED-->December 6, 2026<!--/STATIC-UPDATED--></span></div>
       <div class="share-bar">
         <span class="share-bar-label">Share:</span>
         <a id="shareX" href="#" target="_blank" rel="noopener" class="share-btn share-btn-x">𝕏 Post</a>
@@ -613,11 +642,106 @@
 
   <p class="section-label">This Week's Prices — National averages · Updated weekly</p>
 
-  <div class="price-grid" id="priceGrid"></div>
+  <div class="price-grid" id="priceGrid"><!--STATIC-CARDS-->
+      <div class="price-card trend-up"><div class="card-top"><div class="card-item"><span class="card-emoji">🥚</span>
+        <div><div class="card-name">Eggs</div><div class="card-unit">1 dozen, Grade A Large</div></div></div>
+        <div class="change-badge up">↑ +2.2%</div></div>
+        <div class="price-row"><span class="current-price">$2.32</span><span class="prev-price">$2.27</span></div>
+        <div class="year-ago">vs. a year ago: <strong>not available</strong></div><div class="snark">The chickens raised their rates again. They have no union, no oversight, and apparently no shame.</div>
+        <div class="card-share"><a href="/prices/eggs" class="card-share-btn">📈 Price history</a></div></div>
+      <div class="price-card trend-down"><div class="card-top"><div class="card-item"><span class="card-emoji">🥛</span>
+        <div><div class="card-name">Milk</div><div class="card-unit">1 gallon, whole</div></div></div>
+        <div class="change-badge down">↓ -0.2%</div></div>
+        <div class="price-row"><span class="current-price">$4.10</span><span class="prev-price">$4.11</span></div>
+        <div class="year-ago">vs. a year ago: <strong>not available</strong></div><div class="snark">Flat. The cows issued no statement and we respect the professionalism of that.</div>
+        <div class="card-share"><a href="/prices/milk" class="card-share-btn">📈 Price history</a></div></div>
+      <div class="price-card trend-up"><div class="card-top"><div class="card-item"><span class="card-emoji">🧈</span>
+        <div><div class="card-name">Butter</div><div class="card-unit">1 lb, salted</div></div></div>
+        <div class="change-badge up">↑ +0.5%</div></div>
+        <div class="price-row"><span class="current-price">$3.98</span><span class="prev-price">$3.96</span></div>
+        <div class="year-ago">vs. a year ago: <strong>not available</strong></div><div class="snark">Up. The stick of butter has decided it&#x27;s a luxury good. The stick of butter is winning.</div>
+        <div class="card-share"><a href="/prices/butter" class="card-share-btn">📈 Price history</a></div></div>
+      <div class="price-card trend-up"><div class="card-top"><div class="card-item"><span class="card-emoji">🍞</span>
+        <div><div class="card-name">Bread</div><div class="card-unit">1 loaf, white sandwich</div></div></div>
+        <div class="change-badge up">↑ +1.7%</div></div>
+        <div class="price-row"><span class="current-price">$2.33</span><span class="prev-price">$2.29</span></div>
+        <div class="year-ago">vs. a year ago: <strong>not available</strong></div><div class="snark">More expensive. The loaf has looked at the economic climate and decided to participate. Awful.</div>
+        <div class="card-share"><a href="/prices/bread" class="card-share-btn">📈 Price history</a></div></div>
+      <div class="price-card trend-down"><div class="card-top"><div class="card-item"><span class="card-emoji">🥩</span>
+        <div><div class="card-name">Ground Beef</div><div class="card-unit">1 lb, 80/20</div></div></div>
+        <div class="change-badge down">↓ -0.6%</div></div>
+        <div class="price-row"><span class="current-price">$6.75</span><span class="prev-price">$6.79</span></div>
+        <div class="year-ago">vs. a year ago: <strong>not available</strong></div><div class="snark">Beef came down. The grill is calling. The taco is calling. Everything is calling. Go.</div>
+        <div class="card-share"><a href="/prices/beef" class="card-share-btn">📈 Price history</a></div></div>
+      <div class="price-card trend-down"><div class="card-top"><div class="card-item"><span class="card-emoji">🍗</span>
+        <div><div class="card-name">Chicken Breast</div><div class="card-unit">1 lb, boneless skinless</div></div></div>
+        <div class="change-badge down">↓ -2.4%</div></div>
+        <div class="price-row"><span class="current-price">$4.10</span><span class="prev-price">$4.20</span></div>
+        <div class="year-ago">vs. a year ago: <strong>not available</strong></div><div class="snark">Dropped slightly. Chicken is out here doing the work that beef and fish refuse to do. A hero.</div>
+        <div class="card-share"><a href="/prices/chicken" class="card-share-btn">📈 Price history</a></div></div>
+      <div class="price-card trend-down"><div class="card-top"><div class="card-item"><span class="card-emoji">🥓</span>
+        <div><div class="card-name">Bacon</div><div class="card-unit">1 lb, sliced</div></div></div>
+        <div class="change-badge down">↓ -1.0%</div></div>
+        <div class="price-row"><span class="current-price">$6.69</span><span class="prev-price">$6.76</span></div>
+        <div class="year-ago">vs. a year ago: <strong>not available</strong></div><div class="snark">Down this week. The breakfast situation is improving. Don&#x27;t get used to it but do enjoy it.</div>
+        <div class="card-share"><a href="/prices/bacon" class="card-share-btn">📈 Price history</a></div></div>
+      <div class="price-card trend-down"><div class="card-top"><div class="card-item"><span class="card-emoji">☕</span>
+        <div><div class="card-name">Coffee</div><div class="card-unit">1 lb, ground roast</div></div></div>
+        <div class="change-badge down">↓ -0.9%</div></div>
+        <div class="price-row"><span class="current-price">$9.25</span><span class="prev-price">$9.33</span></div>
+        <div class="year-ago">vs. a year ago: <strong>not available</strong></div><div class="snark">Down a bit. The morning is briefly affordable. Brew an extra cup. You&#x27;ve genuinely earned it.</div>
+        <div class="card-share"><a href="/prices/coffee" class="card-share-btn">📈 Price history</a></div></div>
+      <div class="price-card trend-down"><div class="card-top"><div class="card-item"><span class="card-emoji">🍊</span>
+        <div><div class="card-name">Orange Juice</div><div class="card-unit">16 oz, frozen concentrate</div></div></div>
+        <div class="change-badge down">↓ -1.0%</div></div>
+        <div class="price-row"><span class="current-price">$4.82</span><span class="prev-price">$4.87</span></div>
+        <div class="year-ago">vs. a year ago: <strong>$4.64</strong> (+3.9% YoY)</div><div class="snark">Down this week. OJ is briefly reasonable. This is temporary but it is real and we are drinking it.</div>
+        <div class="card-share"><a href="/prices/oj" class="card-share-btn">📈 Price history</a></div></div>
+      <div class="price-card trend-down"><div class="card-top"><div class="card-item"><span class="card-emoji">⛽</span>
+        <div><div class="card-name">Regular Gas</div><div class="card-unit">1 gallon</div></div></div>
+        <div class="change-badge down">↓ -3.8%</div></div>
+        <div class="price-row"><span class="current-price">$3.50</span><span class="prev-price">$3.64</span></div>
+        <div class="year-ago">vs. a year ago: <strong>$2.98</strong> (+17.4% YoY)</div><div class="snark">Down this week. The commute is marginally less painful. We celebrate every marginal thing we can.</div>
+        <div class="card-share"><a href="/prices/gas" class="card-share-btn">📈 Price history</a></div></div>
+      <div class="price-card trend-down"><div class="card-top"><div class="card-item"><span class="card-emoji">🚛</span>
+        <div><div class="card-name">Diesel</div><div class="card-unit">1 gallon</div></div></div>
+        <div class="change-badge down">↓ -4.0%</div></div>
+        <div class="price-row"><span class="current-price">$5.47</span><span class="prev-price">$5.70</span></div>
+        <div class="year-ago">vs. a year ago: <strong>$3.76</strong> (+45.5% YoY)</div><div class="snark">Dropped slightly. When diesel drops, hope springs. Slowly. Through a seventeen-step logistics network.</div>
+        <div class="card-share"><a href="/prices/diesel" class="card-share-btn">📈 Price history</a></div></div>
+    <!--/STATIC-CARDS--></div>
 
   <p id="pricesSummary" style="font-size:13px;color:#999;margin:8px 0 40px;line-height:1.6;">National average retail prices sourced from FRED, BLS, and EIA. Food prices update monthly; gas and diesel update weekly.</p>
 
+  <!-- WEEKLY RECAP (filled by build_pages.py) -->
+  <!--STATIC-RECAP-->
+  <div class="recap-card">
+    <div>
+      <div class="recap-eyebrow">This week, in words · Week of December 6, 2026</div>
+      <div class="recap-title">Diesel Drops 4.0%</div>
+      <ul><li>Biggest drop: 🚛 Diesel, -4.0% to $5.47.</li><li>The full 11-item basket came to $53.31, -0.7% from the week before.</li><li>0 items went up, 2 went down, and 9 held steady.</li></ul>
+    </div>
+    <div class="recap-actions">
+      <a class="recap-btn" href="/weekly/2026-12-06">Read this week's recap →</a>
+      <a class="recap-past" href="/weekly/">Browse every past week</a>
+    </div>
+  </div>
+  <!--/STATIC-RECAP-->
+
   <!-- ADSENSE INLINE 970x250 — paste your ad unit code here after approval -->
+
+  <!-- ARTICLES (filled by build_pages.py) -->
+  <!--STATIC-ARTICLES-->
+  <div class="articles-block">
+    <div class="articles-head"><h2>The story behind the prices</h2><a href="/articles/">All articles →</a></div>
+    <div class="article-grid">
+      <a class="article-card" href="/articles/how-grocery-prices-are-measured"><div class="t">How Grocery Prices Are Measured (and Why Your Store Is Different)</div><div class="d">Where the national average prices on this site come from, how the government collects them, and why your receipt might not match.</div><div class="r">Read the article →</div></a>
+      <a class="article-card" href="/articles/where-your-gas-money-goes"><div class="t">Where Your Gas Money Actually Goes</div><div class="d">A gallon of regular gas costs about $3.46 right now. Here&#x27;s how that price breaks down between crude oil, refining, distribution, and taxes.</div><div class="r">Read the article →</div></a>
+      <a class="article-card" href="/articles/why-beef-keeps-getting-more-expensive"><div class="t">Why Ground Beef Keeps Getting More Expensive</div><div class="d">Ground beef went from $3.80 a pound in 2019 to a record $6.92 in 2026. Unlike eggs, it won&#x27;t bounce back quickly. Here&#x27;s why.</div><div class="r">Read the article →</div></a>
+      <a class="article-card" href="/articles/why-eggs-got-so-expensive"><div class="t">Why Eggs Got So Expensive, and Why They Came Back Down</div><div class="d">Egg prices quadrupled from 2019 to a record $6.23 a dozen in March 2025, then fell by more than 60%. Here&#x27;s what happened.</div><div class="r">Read the article →</div></a>
+    </div>
+  </div>
+  <!--/STATIC-ARTICLES-->
 
   <!-- CHART -->
   <div class="chart-section">
@@ -674,7 +798,7 @@
       </div>
       <div class="faq-item">
         <h3>Who runs it?</h3>
-        <p>This site is run independently by a person who got tired of being surprised at the grocery store checkout. Consider it a public service. You're welcome.</p>
+        <p>This site is run by <a href="/about#who">Joel Calvin</a> of <a href="https://www.jcalvincreative.com" target="_blank" rel="noopener">J. Calvin Creative</a>, who got tired of being surprised at the grocery store checkout. Consider it a public service. You're welcome.</p>
       </div>
       <div class="faq-item">
         <h3>How accurate are the prices?</h3>
@@ -705,6 +829,8 @@
   <p>A weekly public service for people who gasp at their grocery receipts.</p>
   <nav class="footer-nav">
     <a href="/prices/">All Prices</a>
+    <a href="/weekly/">Weekly Recaps</a>
+    <a href="/articles/">Articles</a>
     <a href="/about">About</a>
     <a href="/contact">Contact</a>
     <a href="/privacy">Privacy Policy</a>

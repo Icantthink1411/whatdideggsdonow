@@ -1,0 +1,106 @@
+{
+ "week": "2026-10-18",
+ "updated": "October 18, 2026",
+ "commit": "f6d15f0",
+ "items": [
+  {
+   "id": "eggs",
+   "name": "Eggs",
+   "unit": "1 dozen, Grade A Large",
+   "emoji": "🥚",
+   "current": 2.27,
+   "previous": 2.27,
+   "snark": "Flat. This is either a rest day or the buildup to something terrible. Historically, it's the latter."
+  },
+  {
+   "id": "milk",
+   "name": "Milk",
+   "unit": "1 gallon, whole",
+   "emoji": "🥛",
+   "current": 4.11,
+   "previous": 4.23,
+   "snark": "Milk went down. We don't trust it but we're not in a position to be picky right now."
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "unit": "1 lb, salted",
+   "emoji": "🧈",
+   "current": 3.96,
+   "previous": 4.02,
+   "snark": "Down this week. Someone in the dairy supply chain did something right. We'd like to thank them personally."
+  },
+  {
+   "id": "bread",
+   "name": "Bread",
+   "unit": "1 loaf, white sandwich",
+   "emoji": "🍞",
+   "current": 2.29,
+   "previous": 2.28,
+   "snark": "Flat. Bread is not making headlines. This is the greatest compliment bread has ever received."
+  },
+  {
+   "id": "beef",
+   "name": "Ground Beef",
+   "unit": "1 lb, 80/20",
+   "emoji": "🥩",
+   "current": 6.79,
+   "previous": 6.92,
+   "snark": "Went down. Taco Tuesday is back on the table, literally and financially."
+  },
+  {
+   "id": "chicken",
+   "name": "Chicken Breast",
+   "unit": "1 lb, boneless skinless",
+   "emoji": "🍗",
+   "current": 4.2,
+   "previous": 4.17,
+   "snark": "Went up. The last affordable protein has looked at your budget and decided to stop being affordable."
+  },
+  {
+   "id": "bacon",
+   "name": "Bacon",
+   "unit": "1 lb, sliced",
+   "emoji": "🥓",
+   "current": 6.76,
+   "previous": 6.61,
+   "snark": "Up. Breakfast is now fine dining and no one asked for that transition but here we are."
+  },
+  {
+   "id": "coffee",
+   "name": "Coffee",
+   "unit": "1 lb, ground roast",
+   "emoji": "☕",
+   "current": 9.33,
+   "previous": 9.3,
+   "snark": "No change. Coffee is holding. So are we. Barely, technically, but we're holding."
+  },
+  {
+   "id": "oj",
+   "name": "Orange Juice",
+   "unit": "16 oz, frozen concentrate",
+   "emoji": "🍊",
+   "current": 4.82,
+   "previous": 4.87,
+   "snark": "Went down. Someone had a good harvest and made a good decision and we are grateful beyond words."
+  },
+  {
+   "id": "gas",
+   "name": "Regular Gas",
+   "unit": "1 gallon",
+   "emoji": "⛽",
+   "current": 4.33,
+   "previous": 4.35,
+   "snark": "No change. Gas is holding. Your wallet is exactly as bad as it was. A lateral move."
+  },
+  {
+   "id": "diesel",
+   "name": "Diesel",
+   "unit": "1 gallon",
+   "emoji": "🚛",
+   "current": 6.18,
+   "previous": 6.2,
+   "snark": "Holding. Diesel flat means nothing got worse upstream. That's the whole win and we're taking it."
+  }
+ ]
+}

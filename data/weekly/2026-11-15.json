@@ -1,0 +1,106 @@
+{
+ "week": "2026-11-15",
+ "updated": "November 15, 2026",
+ "commit": "a98be6f",
+ "items": [
+  {
+   "id": "eggs",
+   "name": "Eggs",
+   "unit": "1 dozen, Grade A Large",
+   "emoji": "🥚",
+   "current": 2.32,
+   "previous": 2.27,
+   "snark": "Eggs up again. At this point the chickens are running a cartel and the government is doing nothing about it."
+  },
+  {
+   "id": "milk",
+   "name": "Milk",
+   "unit": "1 gallon, whole",
+   "emoji": "🥛",
+   "current": 4.1,
+   "previous": 4.11,
+   "snark": "Unchanged. Milk is holding it together while everything else falls apart. Milk is the adult in the room."
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "unit": "1 lb, salted",
+   "emoji": "🧈",
+   "current": 3.98,
+   "previous": 3.96,
+   "snark": "Butter costs more. The audacity of a dairy product to do this to us is genuinely staggering."
+  },
+  {
+   "id": "bread",
+   "name": "Bread",
+   "unit": "1 loaf, white sandwich",
+   "emoji": "🍞",
+   "current": 2.33,
+   "previous": 2.29,
+   "snark": "Bread went up. This is the grocery equivalent of the floor falling out. We're in the basement now."
+  },
+  {
+   "id": "beef",
+   "name": "Ground Beef",
+   "unit": "1 lb, 80/20",
+   "emoji": "🥩",
+   "current": 6.75,
+   "previous": 6.79,
+   "snark": "Beef came down. The grill is calling. The taco is calling. Everything is calling. Go."
+  },
+  {
+   "id": "chicken",
+   "name": "Chicken Breast",
+   "unit": "1 lb, boneless skinless",
+   "emoji": "🍗",
+   "current": 4.1,
+   "previous": 4.2,
+   "snark": "Went down. The budget dinner survives. Make the stir fry. Make the soup. Make it all."
+  },
+  {
+   "id": "bacon",
+   "name": "Bacon",
+   "unit": "1 lb, sliced",
+   "emoji": "🥓",
+   "current": 6.69,
+   "previous": 6.76,
+   "snark": "Bacon came down. The weekend got better. Everything is better. Fry something immediately."
+  },
+  {
+   "id": "coffee",
+   "name": "Coffee",
+   "unit": "1 lb, ground roast",
+   "emoji": "☕",
+   "current": 9.25,
+   "previous": 9.33,
+   "snark": "Down this week. Start the morning correctly. Prices cooperated. Everything is fine for now."
+  },
+  {
+   "id": "oj",
+   "name": "Orange Juice",
+   "unit": "16 oz, frozen concentrate",
+   "emoji": "🍊",
+   "current": 4.82,
+   "previous": 4.87,
+   "snark": "Cheaper this week. The citrus situation improved. Add it to the extremely short list of things that improved."
+  },
+  {
+   "id": "gas",
+   "name": "Regular Gas",
+   "unit": "1 gallon",
+   "emoji": "⛽",
+   "current": 4.0,
+   "previous": 4.15,
+   "snark": "Down a bit. Drive somewhere. Anywhere. The cost of getting there briefly got less offensive."
+  },
+  {
+   "id": "diesel",
+   "name": "Diesel",
+   "unit": "1 gallon",
+   "emoji": "🚛",
+   "current": 6.13,
+   "previous": 6.29,
+   "snark": "Down this week. The trucking industry exhales. We exhale. Everything exhales. Something is going right."
+  }
+ ]
+}

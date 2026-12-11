@@ -1,0 +1,106 @@
+{
+ "week": "2026-11-08",
+ "updated": "November 8, 2026",
+ "commit": "971d8e3",
+ "items": [
+  {
+   "id": "eggs",
+   "name": "Eggs",
+   "unit": "1 dozen, Grade A Large",
+   "emoji": "🥚",
+   "current": 2.27,
+   "previous": 2.27,
+   "snark": "Flat. This is either a rest day or the buildup to something terrible. Historically, it's the latter."
+  },
+  {
+   "id": "milk",
+   "name": "Milk",
+   "unit": "1 gallon, whole",
+   "emoji": "🥛",
+   "current": 4.11,
+   "previous": 4.23,
+   "snark": "Went down a bit. The cows and the chickens are clearly not coordinating. Good. Let them fight."
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "unit": "1 lb, salted",
+   "emoji": "🧈",
+   "current": 3.96,
+   "previous": 4.02,
+   "snark": "Dropped a bit. The toast economy shows signs of recovery. We are cautiously toasting."
+  },
+  {
+   "id": "bread",
+   "name": "Bread",
+   "unit": "1 loaf, white sandwich",
+   "emoji": "🍞",
+   "current": 2.29,
+   "previous": 2.28,
+   "snark": "Bread is stable. Bless bread. Bread is fine. Bread is the only thing that is fine."
+  },
+  {
+   "id": "beef",
+   "name": "Ground Beef",
+   "unit": "1 lb, 80/20",
+   "emoji": "🥩",
+   "current": 6.79,
+   "previous": 6.92,
+   "snark": "Down this week. We repeat: the beef is down. Drop what you're doing. Go to the store."
+  },
+  {
+   "id": "chicken",
+   "name": "Chicken Breast",
+   "unit": "1 lb, boneless skinless",
+   "emoji": "🍗",
+   "current": 4.2,
+   "previous": 4.17,
+   "snark": "Chicken costs more. The bird that was supposed to save us has joined the enemy. Stunning betrayal."
+  },
+  {
+   "id": "bacon",
+   "name": "Bacon",
+   "unit": "1 lb, sliced",
+   "emoji": "🥓",
+   "current": 6.76,
+   "previous": 6.61,
+   "snark": "Higher this week. At some point bacon becomes a special occasion food and that occasion is apparently right now."
+  },
+  {
+   "id": "coffee",
+   "name": "Coffee",
+   "unit": "1 lb, ground roast",
+   "emoji": "☕",
+   "current": 9.33,
+   "previous": 9.3,
+   "snark": "Coffee is flat. Which is more than can be said for our entire mood without it."
+  },
+  {
+   "id": "oj",
+   "name": "Orange Juice",
+   "unit": "16 oz, frozen concentrate",
+   "emoji": "🍊",
+   "current": 4.82,
+   "previous": 4.87,
+   "snark": "Orange juice dropped. Still expensive. Still absolutely worth it. Pour a full glass. You deserve it."
+  },
+  {
+   "id": "gas",
+   "name": "Regular Gas",
+   "unit": "1 gallon",
+   "emoji": "⛽",
+   "current": 4.15,
+   "previous": 4.27,
+   "snark": "Down this week. The commute is marginally less painful. We celebrate every marginal thing we can."
+  },
+  {
+   "id": "diesel",
+   "name": "Diesel",
+   "unit": "1 gallon",
+   "emoji": "🚛",
+   "current": 6.29,
+   "previous": 6.35,
+   "snark": "Cheaper this week. The downstream effects take weeks to land but they're coming and they're going to feel okay."
+  }
+ ]
+}

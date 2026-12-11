@@ -1,0 +1,106 @@
+{
+ "week": "2026-11-22",
+ "updated": "November 22, 2026",
+ "commit": "6eb9566",
+ "items": [
+  {
+   "id": "eggs",
+   "name": "Eggs",
+   "unit": "1 dozen, Grade A Large",
+   "emoji": "🥚",
+   "current": 2.32,
+   "previous": 2.27,
+   "snark": "Up again. The egg is now a luxury item. The egg. We have failed as a civilization."
+  },
+  {
+   "id": "milk",
+   "name": "Milk",
+   "unit": "1 gallon, whole",
+   "emoji": "🥛",
+   "current": 4.1,
+   "previous": 4.11,
+   "snark": "Unchanged. Milk is holding it together while everything else falls apart. Milk is the adult in the room."
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "unit": "1 lb, salted",
+   "emoji": "🧈",
+   "current": 3.98,
+   "previous": 3.96,
+   "snark": "More expensive this week. Butter has fully transitioned from staple to splurge and it feels great about that."
+  },
+  {
+   "id": "bread",
+   "name": "Bread",
+   "unit": "1 loaf, white sandwich",
+   "emoji": "🍞",
+   "current": 2.33,
+   "previous": 2.29,
+   "snark": "Up again. At some point toast becomes a treat. We are so close to that point. We are almost there."
+  },
+  {
+   "id": "beef",
+   "name": "Ground Beef",
+   "unit": "1 lb, 80/20",
+   "emoji": "🥩",
+   "current": 6.75,
+   "previous": 6.79,
+   "snark": "Beef came down. The grill is calling. The taco is calling. Everything is calling. Go."
+  },
+  {
+   "id": "chicken",
+   "name": "Chicken Breast",
+   "unit": "1 lb, boneless skinless",
+   "emoji": "🍗",
+   "current": 4.1,
+   "previous": 4.2,
+   "snark": "Went down. The budget dinner survives. Make the stir fry. Make the soup. Make it all."
+  },
+  {
+   "id": "bacon",
+   "name": "Bacon",
+   "unit": "1 lb, sliced",
+   "emoji": "🥓",
+   "current": 6.69,
+   "previous": 6.76,
+   "snark": "Went down. This is what good news feels like. Remember this. Screenshot it. Tell someone."
+  },
+  {
+   "id": "coffee",
+   "name": "Coffee",
+   "unit": "1 lb, ground roast",
+   "emoji": "☕",
+   "current": 9.25,
+   "previous": 9.33,
+   "snark": "Down a bit. The morning is briefly affordable. Brew an extra cup. You've genuinely earned it."
+  },
+  {
+   "id": "oj",
+   "name": "Orange Juice",
+   "unit": "16 oz, frozen concentrate",
+   "emoji": "🍊",
+   "current": 4.82,
+   "previous": 4.87,
+   "snark": "Down a bit. The morning glass of OJ is briefly accessible again. Florida has chosen grace."
+  },
+  {
+   "id": "gas",
+   "name": "Regular Gas",
+   "unit": "1 gallon",
+   "emoji": "⛽",
+   "current": 3.81,
+   "previous": 4.0,
+   "snark": "Went down. A small rebate from the universe for putting up with absolutely all of this."
+  },
+  {
+   "id": "diesel",
+   "name": "Diesel",
+   "unit": "1 gallon",
+   "emoji": "🚛",
+   "current": 5.94,
+   "previous": 6.13,
+   "snark": "Went down. The supply chain is catching a break. That break will reach you eventually through a complex series of tubes."
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "week": "2026-08-30",
+ "updated": "August 30, 2026",
+ "commit": "ec37993",
+ "items": [
+  {
+   "id": "eggs",
+   "name": "Eggs",
+   "unit": "1 dozen, Grade A Large",
+   "emoji": "🥚",
+   "current": 2.19,
+   "previous": 2.14,
+   "snark": "Another week, another assault on your breakfast budget. The hens remain smug and unreachable."
+  },
+  {
+   "id": "milk",
+   "name": "Milk",
+   "unit": "1 gallon, whole",
+   "emoji": "🥛",
+   "current": 4.31,
+   "previous": 4.32,
+   "snark": "Unchanged. Milk is holding it together while everything else falls apart. Milk is the adult in the room."
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "unit": "1 lb, salted",
+   "emoji": "🧈",
+   "current": 3.92,
+   "previous": 3.82,
+   "snark": "More expensive this week. Butter has fully transitioned from staple to splurge and it feels great about that."
+  },
+  {
+   "id": "bread",
+   "name": "Bread",
+   "unit": "1 loaf, white sandwich",
+   "emoji": "🍞",
+   "current": 2.27,
+   "previous": 2.27,
+   "snark": "Flat. Bread is not making headlines. This is the greatest compliment bread has ever received."
+  },
+  {
+   "id": "beef",
+   "name": "Ground Beef",
+   "unit": "1 lb, 80/20",
+   "emoji": "🥩",
+   "current": 6.88,
+   "previous": 6.83,
+   "snark": "Another hike. The humble burger patty has gotten above itself and frankly the audacity is impressive."
+  },
+  {
+   "id": "chicken",
+   "name": "Chicken Breast",
+   "unit": "1 lb, boneless skinless",
+   "emoji": "🍗",
+   "current": 4.15,
+   "previous": 4.18,
+   "snark": "Went down. The budget dinner survives. Make the stir fry. Make the soup. Make it all."
+  },
+  {
+   "id": "bacon",
+   "name": "Bacon",
+   "unit": "1 lb, sliced",
+   "emoji": "🥓",
+   "current": 6.58,
+   "previous": 6.56,
+   "snark": "Unchanged. Bacon holds its price like it holds its flavor — stubbornly and with no apologies."
+  },
+  {
+   "id": "coffee",
+   "name": "Coffee",
+   "unit": "1 lb, ground roast",
+   "emoji": "☕",
+   "current": 9.32,
+   "previous": 9.46,
+   "snark": "Dropped slightly. The coffee supply chain did something right for once and we're almost moved."
+  },
+  {
+   "id": "oj",
+   "name": "Orange Juice",
+   "unit": "16 oz, frozen concentrate",
+   "emoji": "🍊",
+   "current": 4.82,
+   "previous": 4.87,
+   "snark": "Dropped slightly. The orange gave back a little. Take it. Squeeze the moment."
+  },
+  {
+   "id": "gas",
+   "name": "Regular Gas",
+   "unit": "1 gallon",
+   "emoji": "⛽",
+   "current": 4.08,
+   "previous": 4.05,
+   "snark": "Gas up. You are now paying more to drive to the store to witness all the other price increases. Gorgeous."
+  },
+  {
+   "id": "diesel",
+   "name": "Diesel",
+   "unit": "1 gallon",
+   "emoji": "🚛",
+   "current": 5.65,
+   "previous": 5.45,
+   "snark": "More expensive this week. The trucks are not happy. The trucks have nowhere to put their feelings except your receipt."
+  }
+ ]
+}

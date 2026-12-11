@@ -1,0 +1,106 @@
+{
+ "week": "2026-11-01",
+ "updated": "November 1, 2026",
+ "commit": "6d084e3",
+ "items": [
+  {
+   "id": "eggs",
+   "name": "Eggs",
+   "unit": "1 dozen, Grade A Large",
+   "emoji": "🥚",
+   "current": 2.27,
+   "previous": 2.27,
+   "snark": "Holding steady. The chickens are watching. Stay calm. Do not make eye contact."
+  },
+  {
+   "id": "milk",
+   "name": "Milk",
+   "unit": "1 gallon, whole",
+   "emoji": "🥛",
+   "current": 4.11,
+   "previous": 4.23,
+   "snark": "Milk went down. We don't trust it but we're not in a position to be picky right now."
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "unit": "1 lb, salted",
+   "emoji": "🧈",
+   "current": 3.96,
+   "previous": 4.02,
+   "snark": "Butter went down. A small mercy for anyone who has been eyeing that cookie recipe and doing math."
+  },
+  {
+   "id": "bread",
+   "name": "Bread",
+   "unit": "1 loaf, white sandwich",
+   "emoji": "🍞",
+   "current": 2.29,
+   "previous": 2.28,
+   "snark": "Bread is stable. Bless bread. Bread is fine. Bread is the only thing that is fine."
+  },
+  {
+   "id": "beef",
+   "name": "Ground Beef",
+   "unit": "1 lb, 80/20",
+   "emoji": "🥩",
+   "current": 6.79,
+   "previous": 6.92,
+   "snark": "Cheaper this week. Cook something that requires a pound of ground beef and feel genuinely good about it."
+  },
+  {
+   "id": "chicken",
+   "name": "Chicken Breast",
+   "unit": "1 lb, boneless skinless",
+   "emoji": "🍗",
+   "current": 4.2,
+   "previous": 4.17,
+   "snark": "The chickens got agents and a publicist. Rates went up. We're all paying for the rebrand."
+  },
+  {
+   "id": "bacon",
+   "name": "Bacon",
+   "unit": "1 lb, sliced",
+   "emoji": "🥓",
+   "current": 6.76,
+   "previous": 6.61,
+   "snark": "Up this week. Saturday morning has officially become an expensive hobby."
+  },
+  {
+   "id": "coffee",
+   "name": "Coffee",
+   "unit": "1 lb, ground roast",
+   "emoji": "☕",
+   "current": 9.33,
+   "previous": 9.3,
+   "snark": "Flat. The beans are in a neutral arc. The mug is full. This is as good as things get."
+  },
+  {
+   "id": "oj",
+   "name": "Orange Juice",
+   "unit": "16 oz, frozen concentrate",
+   "emoji": "🍊",
+   "current": 4.82,
+   "previous": 4.87,
+   "snark": "Down this week. OJ is briefly reasonable. This is temporary but it is real and we are drinking it."
+  },
+  {
+   "id": "gas",
+   "name": "Regular Gas",
+   "unit": "1 gallon",
+   "emoji": "⛽",
+   "current": 4.27,
+   "previous": 4.28,
+   "snark": "Flat. The gas price has chosen stillness. In this economy, stillness is a form of kindness."
+  },
+  {
+   "id": "diesel",
+   "name": "Diesel",
+   "unit": "1 gallon",
+   "emoji": "🚛",
+   "current": 6.35,
+   "previous": 6.28,
+   "snark": "Up again. Somewhere a logistics manager is on the phone and the person on the other end is also on hold."
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "week": "2026-10-04",
+ "updated": "October 4, 2026",
+ "commit": "0651198",
+ "items": [
+  {
+   "id": "eggs",
+   "name": "Eggs",
+   "unit": "1 dozen, Grade A Large",
+   "emoji": "🥚",
+   "current": 2.27,
+   "previous": 2.19,
+   "snark": "Eggs up again. At this point the chickens are running a cartel and the government is doing nothing about it."
+  },
+  {
+   "id": "milk",
+   "name": "Milk",
+   "unit": "1 gallon, whole",
+   "emoji": "🥛",
+   "current": 4.23,
+   "previous": 4.31,
+   "snark": "Went down a bit. The cows and the chickens are clearly not coordinating. Good. Let them fight."
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "unit": "1 lb, salted",
+   "emoji": "🧈",
+   "current": 4.02,
+   "previous": 3.92,
+   "snark": "Up again. We are one more price hike away from dry toast and quiet suffering and that is not a joke."
+  },
+  {
+   "id": "bread",
+   "name": "Bread",
+   "unit": "1 loaf, white sandwich",
+   "emoji": "🍞",
+   "current": 2.28,
+   "previous": 2.27,
+   "snark": "Unchanged. Bread is steady. Bread is reliable. Bread is there for you. Bread gets it."
+  },
+  {
+   "id": "beef",
+   "name": "Ground Beef",
+   "unit": "1 lb, 80/20",
+   "emoji": "🥩",
+   "current": 6.92,
+   "previous": 6.88,
+   "snark": "Up this week. The dream of a cheap weeknight dinner is retreating so fast we can barely see it."
+  },
+  {
+   "id": "chicken",
+   "name": "Chicken Breast",
+   "unit": "1 lb, boneless skinless",
+   "emoji": "🍗",
+   "current": 4.17,
+   "previous": 4.15,
+   "snark": "Holding. Chicken is not making things worse. At this particular moment in history, that is heroic."
+  },
+  {
+   "id": "bacon",
+   "name": "Bacon",
+   "unit": "1 lb, sliced",
+   "emoji": "🥓",
+   "current": 6.61,
+   "previous": 6.58,
+   "snark": "Flat. Bacon is not escalating this week. We would like to formally thank bacon for its restraint."
+  },
+  {
+   "id": "coffee",
+   "name": "Coffee",
+   "unit": "1 lb, ground roast",
+   "emoji": "☕",
+   "current": 9.3,
+   "previous": 9.32,
+   "snark": "Holding. The coffee is fine. Everything else is unraveling but the coffee is fine."
+  },
+  {
+   "id": "oj",
+   "name": "Orange Juice",
+   "unit": "16 oz, frozen concentrate",
+   "emoji": "🍊",
+   "current": 4.82,
+   "previous": 4.87,
+   "snark": "Down this week. OJ is briefly reasonable. This is temporary but it is real and we are drinking it."
+  },
+  {
+   "id": "gas",
+   "name": "Regular Gas",
+   "unit": "1 gallon",
+   "emoji": "⛽",
+   "current": 4.46,
+   "previous": 4.48,
+   "snark": "Flat. The gas price has chosen stillness. In this economy, stillness is a form of kindness."
+  },
+  {
+   "id": "diesel",
+   "name": "Diesel",
+   "unit": "1 gallon",
+   "emoji": "🚛",
+   "current": 6.38,
+   "previous": 6.53,
+   "snark": "Dropped slightly. When diesel drops, hope springs. Slowly. Through a seventeen-step logistics network."
+  }
+ ]
+}
