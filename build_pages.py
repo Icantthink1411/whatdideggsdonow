@@ -445,10 +445,11 @@ def item_page(item, items, history, week, dl=None):
             else ("U.S. Energy Information Administration", "https://www.eia.gov/petroleum/gasdiesel/")
     freq  = "weekly" if is_wk else "monthly"
 
-    title = f"{c['slug_title']} This Week: ${item['current']:.2f} {c['per']} | What Did Eggs Do Now?"
-    desc  = (f"The U.S. average price of {item['name'].lower()} is ${item['current']:.2f} {c['per']} "
+    # Worded the way people search: "average price of eggs", "average cost of ground beef today"
+    title = f"Average Price of {item['name']} Today: ${item['current']:.2f} {c['per']}"
+    desc  = (f"The average price of {item['name'].lower()} in the U.S. is ${item['current']:.2f} {c['per']} "
              f"({sign}{chg:.1f}% vs {period_word(iid)}{yoy_desc}). "
-             f"Price history, what drives {item['name'].lower()} prices, and ways to save.")
+             f"See the average cost of {item['name'].lower()} over time, what drives it, and download the data.")
     og_title = f"{item['emoji']} {item['name']} — ${item['current']:.2f} {c['per']} this week"
     ver   = f"{item['current']}-{item['previous']}".replace(".", "")
 
@@ -467,7 +468,7 @@ def item_page(item, items, history, week, dl=None):
                       for o in items if o["id"] != iid)
 
     body = f"""  <nav class="crumbs"><a href="/">Home</a> › <a href="/prices/">Prices</a> › {e(item['name'])}</nav>
-  <h1 class="page-title">{item['emoji']} {e(c['slug_title'])} This Week</h1>
+  <h1 class="page-title">{item['emoji']} Average Price of {e(item['name'])} Today</h1>
   <p class="page-subtitle">U.S. average retail price, {e(item['unit'])}. Updated {e(week)}.</p>
 
   <div class="panel">
@@ -534,7 +535,7 @@ def hub_page(items, week):
                   f'<span class="badge {t}">{arrow} {"+" if chg >= 0 else ""}{chg:.1f}% vs {period_word(it["id"])}</span>'
                   f'<p style="font-size:13px;margin:10px 0 0;">{e(it["unit"])}</p></a>')
     body = f"""  <nav class="crumbs"><a href="/">Home</a> › Prices</nav>
-  <h1 class="page-title">Grocery &amp; Gas Prices</h1>
+  <h1 class="page-title">Average Grocery &amp; Gas Prices Today</h1>
   <p class="page-subtitle">U.S. average retail prices for {len(items)} everyday items. Updated {e(week)}.</p>
   <div class="hub">{cards}</div>
   <h2>How these prices work</h2>
@@ -544,7 +545,7 @@ def hub_page(items, week):
      St. Louis's public data service, every Sunday.</p>
   <p>Each item page shows the latest price, how it compares with the previous reading and a year ago, a price
      history chart, and a plain-English explanation of what moves that price. Pick an item above to dig in.</p>"""
-    out = page(f"Grocery & Gas Prices This Week: {len(items)} Items Tracked | What Did Eggs Do Now?",
+    out = page("Average Grocery Prices Today: Eggs, Milk, Bread, Beef, Gas & More",
                f"This week's U.S. average prices for eggs, milk, butter, bread, ground beef, chicken, bacon, "
                f"coffee, orange juice, gas and diesel, with price history for each. Updated {week}.",
                "/prices/", body)
