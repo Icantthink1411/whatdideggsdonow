@@ -389,7 +389,7 @@ def data_block(item, c, src, is_wk, dl):
             f"{'is' if dl['missing'] == 1 else 'are'} left blank rather than filled in." if dl["missing"] else "")
     fred = f"https://fred.stlouisfed.org/series/{dl['fred_id']}"
     page_url = f"{SITE_URL}/prices/{iid}"
-    apa = (f"Calvin, J. ({today.year}). <em>{e(name)}: U.S. average retail price</em> [Data set]. What Did Eggs Do Now? "
+    apa = (f"What Did Eggs Do Now? ({today.year}). <em>{e(name)}: U.S. average retail price</em> [Data set]. "
            f"Retrieved {retrieved}, from {page_url}")
     source = (f"{src[0]}. <em>{e(name)}, U.S. city average</em> [{dl['fred_id']}]. Retrieved {retrieved}, "
               f"from FRED, Federal Reserve Bank of St. Louis: {fred}")
