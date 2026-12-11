@@ -58,6 +58,15 @@
     a { color:var(--dark); font-weight:600; }
     a:hover { color:var(--yolk-dark); }
     ul.tips { margin:0 0 16px 20px; }
+    .dl-btn { display:inline-block; background:var(--yolk); color:var(--dark); border-radius:100px; padding:10px 20px;
+              font-weight:800; text-decoration:none; font-size:15px; margin:4px 0 10px; }
+    .dl-btn:hover { background:var(--yolk-dark); }
+    .cite { background:#f6f4ee; border:1px solid var(--border); border-radius:10px; padding:14px 16px; font-size:14px;
+            line-height:1.6; color:var(--dark); margin:8px 0; word-break:break-word; }
+    .cite-label { font-size:12px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:var(--light); margin-top:14px; }
+    .copy-btn { background:none; border:1px solid var(--border); border-radius:100px; padding:5px 12px; font-size:13px;
+                cursor:pointer; color:var(--mid); font-family:inherit; }
+    .copy-btn:hover { border-color:var(--yolk); }
     ul.tips li { font-size:15px; color:var(--mid); line-height:1.8; margin-bottom:6px; }
     .panel { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius);
              box-shadow:var(--shadow); padding:28px; }
@@ -154,6 +163,28 @@
   <p>This is the U.S. Energy Information Administration&#x27;s weekly average retail price for on-highway diesel fuel (FRED series GASDESW). EIA surveys stations every Monday, so this number changes every week. It is a national average, so prices at your local store may be higher or lower.
      See the <a href="https://www.eia.gov/petroleum/gasdiesel/" target="_blank" rel="noopener">U.S. Energy Information Administration</a> for the official release, or read
      more about our sources on the <a href="/about">About page</a>.</p>
+
+
+  <h2 id="data">Download the data</h2>
+  <p>The full weekly price history for diesel since Jan 3, 2000, 1,406 rows,
+     as a CSV file that opens in Excel, Google Sheets, R, or any stats software. Columns: <code>date</code> and
+     <code>price_usd</code> (1 gallon). The file updates every Sunday.</p>
+  <a class="dl-btn" href="/downloads/diesel.csv" download><span aria-hidden="true">↓</span> Download diesel prices (CSV)</a>
+  <p class="asof">Original series: <a href="https://fred.stlouisfed.org/series/GASDESW" target="_blank" rel="noopener">FRED GASDESW</a>, from the U.S. Energy Information Administration.</p>
+
+  <h2 id="cite">How to cite this</h2>
+  <div class="cite-label">This page (APA)</div>
+  <div class="cite" id="cite-site">Calvin, J. (2026). <em>Diesel: U.S. average retail price</em> [Data set]. What Did Eggs Do Now? Retrieved December 10, 2026, from https://whatdideggsdonow.com/prices/diesel</div>
+  <button class="copy-btn" data-copy="cite-site">Copy citation</button>
+  <div class="cite-label">The original government source (APA)</div>
+  <div class="cite" id="cite-source">U.S. Energy Information Administration. <em>Diesel, U.S. city average</em> [GASDESW]. Retrieved December 10, 2026, from FRED, Federal Reserve Bank of St. Louis: https://fred.stlouisfed.org/series/GASDESW</div>
+  <button class="copy-btn" data-copy="cite-source">Copy citation</button>
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
+      navigator.clipboard.writeText(document.getElementById(b.dataset.copy).innerText);
+      b.textContent = 'Copied!'; setTimeout(() => b.textContent = 'Copy citation', 1500);
+    }));
+  </script>
 
   <h2>Other prices we track</h2>
   <div class="others"><a class="pill" href="/prices/eggs">🥚 Eggs</a><a class="pill" href="/prices/milk">🥛 Milk</a><a class="pill" href="/prices/butter">🧈 Butter</a><a class="pill" href="/prices/bread">🍞 Bread</a><a class="pill" href="/prices/beef">🥩 Ground Beef</a><a class="pill" href="/prices/chicken">🍗 Chicken Breast</a><a class="pill" href="/prices/bacon">🥓 Bacon</a><a class="pill" href="/prices/coffee">☕ Coffee</a><a class="pill" href="/prices/oj">🍊 Orange Juice</a><a class="pill" href="/prices/gas">⛽ Regular Gas</a></div>

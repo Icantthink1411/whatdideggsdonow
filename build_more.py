@@ -427,3 +427,66 @@ def build_all(items, week, history):
     extra += [("/articles/", max((a.get("updated", a["date"]) for a in arts), default=today), "monthly", "0.7")]
     extra += [(f"/articles/{a['slug']}", a.get("updated", a["date"]), "monthly", "0.7") for a in arts]
     return extra
+
+
+# ── Downloadable data (CSV) and citations ──────────────────────
+DOWNLOADS = os.path.join(ROOT, "downloads")
+CSV_START = "2000-01-01"
+
+
+def series_config():
+    import update_prices
+    return {s["id"]: s for s in update_prices.SERIES}
+
+
+def fetch_full_series(fred_id):
+    """[(date, value or None)] since CSV_START. Uses the FRED API when FRED_API_KEY is set
+    (the weekly GitHub job), otherwise FRED's keyless CSV link (slower, for local builds)."""
+    import requests
+    key = os.environ.get("FRED_API_KEY")
+    for attempt in range(3):
+        try:
+            if key:
+                r = requests.get("https://api.stlouisfed.org/fred/series/observations",
+                                 params={"series_id": fred_id, "api_key": key, "file_type": "json",
+                                         "observation_start": CSV_START}, timeout=60)
+                r.raise_for_status()
+                pairs = [(o["date"], o["value"]) for o in r.json()["observations"]]
+            else:
+                r = requests.get("https://fred.stlouisfed.org/graph/fredgraph.csv",
+                                 params={"id": fred_id, "cosd": CSV_START}, timeout=90)
+                r.raise_for_status()
+                pairs = [tuple(l.split(",", 1)) for l in r.text.strip().splitlines()[1:]]
+            return [(d, float(v) if v.strip() not in ("", ".") else None) for d, v in pairs]
+        except Exception:
+            if attempt == 2:
+                raise
+            import time
+            time.sleep(5)
+
+
+def write_downloads(items):
+    """Write downloads/<id>.csv with the full history since 2000.
+    If FRED can't be reached, the previous file is kept."""
+    import time
+    cfg, info = series_config(), {}
+    os.makedirs(DOWNLOADS, exist_ok=True)
+    for it in items:
+        s = cfg[it["id"]]
+        mult = s.get("multiplier", 1)
+        path = os.path.join(DOWNLOADS, f"{it['id']}.csv")
+        try:
+            rows = [f"{d},{round(v * mult, 3) if v is not None else ''}" for d, v in fetch_full_series(s["fred_id"])]
+            assert len(rows) > 50, "too few rows"
+            with open(path, "w", encoding="utf-8", newline="\n") as f:
+                f.write("date,price_usd\n" + "\n".join(rows) + "\n")
+            time.sleep(0.5)
+        except Exception as ex:
+            print(f"  ! could not refresh {it['id']}.csv ({ex}); keeping the previous file")
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                lines = f.read().strip().splitlines()[1:]
+            info[it["id"]] = {"fred_id": s["fred_id"], "multiplier": mult, "rows": len(lines),
+                              "first": lines[0].split(",")[0], "last": lines[-1].split(",")[0],
+                              "missing": sum(1 for l in lines if l.endswith(","))}
+    return info

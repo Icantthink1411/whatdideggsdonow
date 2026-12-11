@@ -192,6 +192,15 @@ CSS = """
     a { color:var(--dark); font-weight:600; }
     a:hover { color:var(--yolk-dark); }
     ul.tips { margin:0 0 16px 20px; }
+    .dl-btn { display:inline-block; background:var(--yolk); color:var(--dark); border-radius:100px; padding:10px 20px;
+              font-weight:800; text-decoration:none; font-size:15px; margin:4px 0 10px; }
+    .dl-btn:hover { background:var(--yolk-dark); }
+    .cite { background:#f6f4ee; border:1px solid var(--border); border-radius:10px; padding:14px 16px; font-size:14px;
+            line-height:1.6; color:var(--dark); margin:8px 0; word-break:break-word; }
+    .cite-label { font-size:12px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:var(--light); margin-top:14px; }
+    .copy-btn { background:none; border:1px solid var(--border); border-radius:100px; padding:5px 12px; font-size:13px;
+                cursor:pointer; color:var(--mid); font-family:inherit; }
+    .copy-btn:hover { border-color:var(--yolk); }
     ul.tips li { font-size:15px; color:var(--mid); line-height:1.8; margin-bottom:6px; }
     .panel { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius);
              box-shadow:var(--shadow); padding:28px; }
@@ -365,7 +374,50 @@ def history_table(series, is_weekly, rows=13):
             f'<tbody>{"".join(out)}</tbody></table>')
 
 
-def item_page(item, items, history, week):
+def data_block(item, c, src, is_wk, dl):
+    """'Download the data' and 'How to cite' section for an item page."""
+    if not dl:
+        return ""
+    from datetime import date
+    today = date.today()
+    retrieved = f"{today:%B} {today.day}, {today.year}"
+    iid, name = item["id"], item["name"]
+    freq = "weekly" if is_wk else "monthly"
+    adj = (f" Values are FRED's per-pound price multiplied by {dl['multiplier']:g} for a typical loaf, the same as on this page."
+           if dl["multiplier"] != 1 else "")
+    gaps = (f" {dl['missing']} {'week' if is_wk else 'month'}{'s' if dl['missing'] != 1 else ''} with no published price "
+            f"{'is' if dl['missing'] == 1 else 'are'} left blank rather than filled in." if dl["missing"] else "")
+    fred = f"https://fred.stlouisfed.org/series/{dl['fred_id']}"
+    page_url = f"{SITE_URL}/prices/{iid}"
+    apa = (f"Calvin, J. ({today.year}). <em>{e(name)}: U.S. average retail price</em> [Data set]. What Did Eggs Do Now? "
+           f"Retrieved {retrieved}, from {page_url}")
+    source = (f"{src[0]}. <em>{e(name)}, U.S. city average</em> [{dl['fred_id']}]. Retrieved {retrieved}, "
+              f"from FRED, Federal Reserve Bank of St. Louis: {fred}")
+    return f"""
+  <h2 id="data">Download the data</h2>
+  <p>The full {freq} price history for {e(name.lower())} since {fmt_date(dl['first'], is_wk)}, {dl['rows']:,} rows,
+     as a CSV file that opens in Excel, Google Sheets, R, or any stats software. Columns: <code>date</code> and
+     <code>price_usd</code> ({e(item['unit'])}).{adj}{gaps} The file updates every Sunday.</p>
+  <a class="dl-btn" href="/downloads/{iid}.csv" download><span aria-hidden="true">↓</span> Download {e(name.lower())} prices (CSV)</a>
+  <p class="asof">Original series: <a href="{fred}" target="_blank" rel="noopener">FRED {dl['fred_id']}</a>, from the {src[0]}.</p>
+
+  <h2 id="cite">How to cite this</h2>
+  <div class="cite-label">This page (APA)</div>
+  <div class="cite" id="cite-site">{apa}</div>
+  <button class="copy-btn" data-copy="cite-site">Copy citation</button>
+  <div class="cite-label">The original government source (APA)</div>
+  <div class="cite" id="cite-source">{source}</div>
+  <button class="copy-btn" data-copy="cite-source">Copy citation</button>
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {{
+      navigator.clipboard.writeText(document.getElementById(b.dataset.copy).innerText);
+      b.textContent = 'Copied!'; setTimeout(() => b.textContent = 'Copy citation', 1500);
+    }}));
+  </script>
+"""
+
+
+def item_page(item, items, history, week, dl=None):
     iid   = item["id"]
     c     = CONTENT[iid]
     is_wk = weekly(iid)
@@ -449,6 +501,7 @@ def item_page(item, items, history, week):
      See the <a href="{src[1]}" target="_blank" rel="noopener">{src[0]}</a> for the official release, or read
      more about our sources on the <a href="/about">About page</a>.</p>
 
+{data_block(item, c, src, is_wk, dl)}
   <h2>Other prices we track</h2>
   <div class="others">{others}</div>"""
 
@@ -538,12 +591,13 @@ def main():
     missing = [it["id"] for it in items if it["id"] not in CONTENT]
     if missing:
         raise SystemExit(f"Add content for these items to site_content.py: {missing}")
+    import build_more
+    downloads = build_more.write_downloads(items)
     for it in items:
         make_image(it)
-        item_page(it, items, history, week)
+        item_page(it, items, history, week, downloads.get(it["id"]))
         print(f"  built /prices/{it['id']}  (+ og image)")
     hub_page(items, week)
-    import build_more
     extra = build_more.build_all(items, week, history)
     sitemap(items, extra)
     print(f"Done: {len(items)} item pages, /prices/ hub, sitemap.xml (week of {week})")
