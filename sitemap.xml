@@ -2,79 +2,79 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://whatdideggsdonow.com/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://whatdideggsdonow.com/prices/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://whatdideggsdonow.com/prices/eggs</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://whatdideggsdonow.com/prices/milk</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://whatdideggsdonow.com/prices/butter</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://whatdideggsdonow.com/prices/bread</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://whatdideggsdonow.com/prices/beef</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://whatdideggsdonow.com/prices/chicken</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://whatdideggsdonow.com/prices/bacon</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://whatdideggsdonow.com/prices/coffee</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://whatdideggsdonow.com/prices/oj</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://whatdideggsdonow.com/prices/gas</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://whatdideggsdonow.com/prices/diesel</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -98,7 +98,7 @@
   </url>
   <url>
     <loc>https://whatdideggsdonow.com/weekly/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -212,19 +212,37 @@
   </url>
   <url>
     <loc>https://whatdideggsdonow.com/weekly/2026-12-13</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://whatdideggsdonow.com/weekly/2026-12-20</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://whatdideggsdonow.com/articles/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whatdideggsdonow.com/articles/best-time-to-buy-groceries-and-gas</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://whatdideggsdonow.com/articles/why-is-coffee-so-expensive</loc>
     <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://whatdideggsdonow.com/articles/where-your-gas-money-goes</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -242,12 +260,6 @@
   </url>
   <url>
     <loc>https://whatdideggsdonow.com/articles/why-beef-keeps-getting-more-expensive</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://whatdideggsdonow.com/articles/where-your-gas-money-goes</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

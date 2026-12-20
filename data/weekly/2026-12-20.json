@@ -1,0 +1,105 @@
+{
+ "week": "2026-12-20",
+ "updated": "December 20, 2026",
+ "items": [
+  {
+   "id": "eggs",
+   "name": "Eggs",
+   "unit": "1 dozen, Grade A Large",
+   "emoji": "🥚",
+   "current": 2.3,
+   "previous": 2.32,
+   "snark": "A brief ceasefire in the egg wars. Enjoy the savings. Say nothing. Make no sudden movements."
+  },
+  {
+   "id": "milk",
+   "name": "Milk",
+   "unit": "1 gallon, whole",
+   "emoji": "🥛",
+   "current": 4.19,
+   "previous": 4.1,
+   "snark": "The cows are not sorry. The cows have never been sorry. The cows will never be sorry."
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "unit": "1 lb, salted",
+   "emoji": "🧈",
+   "current": 3.73,
+   "previous": 3.98,
+   "snark": "Dropped a bit. The toast economy shows signs of recovery. We are cautiously toasting."
+  },
+  {
+   "id": "bread",
+   "name": "Bread",
+   "unit": "1 loaf, white sandwich",
+   "emoji": "🍞",
+   "current": 2.34,
+   "previous": 2.33,
+   "snark": "Unchanged. Bread is steady. Bread is reliable. Bread is there for you. Bread gets it."
+  },
+  {
+   "id": "beef",
+   "name": "Ground Beef",
+   "unit": "1 lb, 80/20",
+   "emoji": "🥩",
+   "current": 6.76,
+   "previous": 6.75,
+   "snark": "Ground beef unchanged. The cows are holding the line. The cows have made their position clear."
+  },
+  {
+   "id": "chicken",
+   "name": "Chicken Breast",
+   "unit": "1 lb, boneless skinless",
+   "emoji": "🍗",
+   "current": 4.02,
+   "previous": 4.1,
+   "snark": "Went down. The budget dinner survives. Make the stir fry. Make the soup. Make it all."
+  },
+  {
+   "id": "bacon",
+   "name": "Bacon",
+   "unit": "1 lb, sliced",
+   "emoji": "🥓",
+   "current": 6.36,
+   "previous": 6.69,
+   "snark": "Bacon came down. The weekend got better. Everything is better. Fry something immediately."
+  },
+  {
+   "id": "coffee",
+   "name": "Coffee",
+   "unit": "1 lb, ground roast",
+   "emoji": "☕",
+   "current": 9.33,
+   "previous": 9.25,
+   "snark": "Higher this week. The coffee supply chain has decided that functioning adults should pay a premium for functioning."
+  },
+  {
+   "id": "oj",
+   "name": "Orange Juice",
+   "unit": "16 oz, frozen concentrate",
+   "emoji": "🍊",
+   "current": 4.82,
+   "previous": 4.87,
+   "snark": "Dropped slightly. The orange gave back a little. Take it. Squeeze the moment."
+  },
+  {
+   "id": "gas",
+   "name": "Regular Gas",
+   "unit": "1 gallon",
+   "emoji": "⛽",
+   "current": 3.39,
+   "previous": 3.46,
+   "snark": "Gas down slightly. You saved approximately eleven cents. Go absolutely wild with your savings."
+  },
+  {
+   "id": "diesel",
+   "name": "Diesel",
+   "unit": "1 gallon",
+   "emoji": "🚛",
+   "current": 5.01,
+   "previous": 5.29,
+   "snark": "Dropped slightly. When diesel drops, hope springs. Slowly. Through a seventeen-step logistics network."
+  }
+ ]
+}
