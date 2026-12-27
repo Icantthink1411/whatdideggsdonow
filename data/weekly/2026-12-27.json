@@ -1,0 +1,105 @@
+{
+ "week": "2026-12-27",
+ "updated": "December 27, 2026",
+ "items": [
+  {
+   "id": "eggs",
+   "name": "Eggs",
+   "unit": "1 dozen, Grade A Large",
+   "emoji": "🥚",
+   "current": 2.3,
+   "previous": 2.32,
+   "snark": "Eggs dropped this week. The chickens blinked. Don't let them see you celebrating or they'll take it back."
+  },
+  {
+   "id": "milk",
+   "name": "Milk",
+   "unit": "1 gallon, whole",
+   "emoji": "🥛",
+   "current": 4.19,
+   "previous": 4.1,
+   "snark": "Up this week. Even milk. MILK. The beige wallpaper of groceries. Even that is doing this now."
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "unit": "1 lb, salted",
+   "emoji": "🧈",
+   "current": 3.73,
+   "previous": 3.98,
+   "snark": "Dropped a bit. The toast economy shows signs of recovery. We are cautiously toasting."
+  },
+  {
+   "id": "bread",
+   "name": "Bread",
+   "unit": "1 loaf, white sandwich",
+   "emoji": "🍞",
+   "current": 2.34,
+   "previous": 2.33,
+   "snark": "Unchanged. Bread is steady. Bread is reliable. Bread is there for you. Bread gets it."
+  },
+  {
+   "id": "beef",
+   "name": "Ground Beef",
+   "unit": "1 lb, 80/20",
+   "emoji": "🥩",
+   "current": 6.76,
+   "previous": 6.75,
+   "snark": "Unchanged this week. The hamburger economy is stable. Do not touch it. Do not look at it. Just eat it."
+  },
+  {
+   "id": "chicken",
+   "name": "Chicken Breast",
+   "unit": "1 lb, boneless skinless",
+   "emoji": "🍗",
+   "current": 4.02,
+   "previous": 4.1,
+   "snark": "Down this week. The responsible protein is rewarding your loyalty and we love to see it."
+  },
+  {
+   "id": "bacon",
+   "name": "Bacon",
+   "unit": "1 lb, sliced",
+   "emoji": "🥓",
+   "current": 6.36,
+   "previous": 6.69,
+   "snark": "Went down. This is what good news feels like. Remember this. Screenshot it. Tell someone."
+  },
+  {
+   "id": "coffee",
+   "name": "Coffee",
+   "unit": "1 lb, ground roast",
+   "emoji": "☕",
+   "current": 9.33,
+   "previous": 9.25,
+   "snark": "Higher this week. The coffee supply chain has decided that functioning adults should pay a premium for functioning."
+  },
+  {
+   "id": "oj",
+   "name": "Orange Juice",
+   "unit": "16 oz, frozen concentrate",
+   "emoji": "🍊",
+   "current": 4.82,
+   "previous": 4.87,
+   "snark": "Orange juice dropped. Still expensive. Still absolutely worth it. Pour a full glass. You deserve it."
+  },
+  {
+   "id": "gas",
+   "name": "Regular Gas",
+   "unit": "1 gallon",
+   "emoji": "⛽",
+   "current": 3.32,
+   "previous": 3.39,
+   "snark": "Down a bit. Drive somewhere. Anywhere. The cost of getting there briefly got less offensive."
+  },
+  {
+   "id": "diesel",
+   "name": "Diesel",
+   "unit": "1 gallon",
+   "emoji": "🚛",
+   "current": 4.79,
+   "previous": 5.01,
+   "snark": "Down this week. The trucking industry exhales. We exhale. Everything exhales. Something is going right."
+  }
+ ]
+}
